@@ -1,0 +1,121 @@
+
+/* ========================================
+   WILDGUARD - HOMEPAGE EFFECTS
+   ======================================== */
+
+/* Scroll progress */
+
+.wg-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    width: 0;
+    background: #8fa66b;
+    z-index: 100000;
+    pointer-events: none;
+    transition: width 0.08s linear;
+}
+
+/* Scroll reveal */
+
+.wg-reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.wg-reveal.wg-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Statistics section */
+
+.wg-stats {
+    background: #f8f6ee;
+    padding: 85px 24px;
+    text-align: center;
+    color: #343d2c;
+}
+
+.wg-stats-container {
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.wg-stats h2 {
+    font-size: clamp(28px, 4vw, 46px);
+    margin: 0 0 15px;
+    font-family: Georgia, serif;
+}
+
+.wg-stats-subtitle {
+    font-size: 17px;
+    margin: 0 0 45px;
+    color: #66705b;
+}
+
+.wg-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.wg-stat-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 35px 20px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.wg-stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+
+.wg-stat-card .wg-counter {
+    font-size: clamp(36px, 5vw, 58px);
+    color: #526a40;
+    margin: 0 0 12px;
+    font-family: Georgia, serif;
+}
+
+.wg-stat-card p {
+    font-size: 16px;
+    margin: 0;
+    color: #666;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .wg-stats {
+        padding: 55px 18px;
+    }
+
+    .wg-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .wg-stat-card,
+    .wg-scroll-progress {
+        transition: none;
+    }
+}

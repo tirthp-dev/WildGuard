@@ -1,0 +1,241 @@
+
+/* Phase 2.1.5 - Quiz History Dashboard */
+
+#quizHistory {
+    margin-top: 30px;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #d4e9d4;
+    border-radius: 14px;
+    box-sizing: border-box;
+}
+
+.wg-history-title {
+    text-align: center;
+    color: #2e7d32;
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.wg-history-subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Performance statistics */
+
+.wg-history-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 25px;
+}
+
+.wg-history-stat {
+    background: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    border-radius: 10px;
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.wg-history-stat strong {
+    display: block;
+    color: #2e7d32;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.wg-history-stat span {
+    color: #555;
+    font-size: 14px;
+}
+
+/* Section headings */
+
+.wg-history-heading {
+    color: #1e4620;
+    font-size: 18px;
+    border-bottom: 1px solid #d4e9d4;
+    padding-bottom: 10px;
+    margin-top: 25px;
+}
+
+/* Difficulty performance */
+
+.wg-difficulty-row {
+    margin: 15px 0;
+}
+
+.wg-difficulty-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.wg-difficulty-label strong {
+    color: #2e7d32;
+}
+
+.wg-history-progress {
+    display: block;
+    width: 100%;
+    height: 10px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #e0e0e0;
+    accent-color: #4caf50;
+}
+
+.wg-history-progress::-webkit-progress-bar {
+    background: #e0e0e0;
+}
+
+.wg-history-progress::-webkit-progress-value {
+    background: #4caf50;
+    border-radius: 10px;
+}
+
+.wg-history-progress::-moz-progress-bar {
+    background: #4caf50;
+    border-radius: 10px;
+}
+
+/* Quiz history table */
+
+.wg-history-table-wrapper {
+    width: 100%;
+    overflow: auto;
+    max-height: 350px;
+    margin-top: 15px;
+    border: 1px solid #d4e9d4;
+    border-radius: 8px;
+}
+
+.wg-history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.wg-history-table th {
+    background: #2e7d32;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+}
+
+.wg-history-table td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+    white-space: nowrap;
+}
+
+.wg-history-table tbody tr:nth-child(even) {
+    background: #f1f8f1;
+}
+
+.wg-history-table tbody tr:hover {
+    background: #e8f5e9;
+}
+
+/* Empty history */
+
+.wg-history-empty {
+    padding: 20px;
+    background: #f5f7f3;
+    border-radius: 10px;
+    text-align: center;
+    color: #666;
+}
+
+.wg-history-empty h3 {
+    color: #2e7d32;
+    font-size: 17px;
+}
+
+/* Clear history button */
+
+.wg-clear-history {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-top: 22px;
+    background: white;
+    color: #c62828;
+    border: 1px solid #c62828;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.wg-clear-history:hover:not(:disabled) {
+    background: #ffebee;
+}
+
+.wg-clear-history:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.wg-clear-history:focus-visible {
+    outline: 3px solid #ef9a9a;
+    outline-offset: 3px;
+}
+
+.wg-history-note {
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 480px) {
+
+    #quizHistory {
+        padding: 15px;
+    }
+
+    .wg-history-stats {
+        gap: 8px;
+    }
+
+    .wg-history-stat {
+        padding: 15px 5px;
+    }
+
+    .wg-history-stat strong {
+        font-size: 22px;
+    }
+
+    .wg-history-stat span {
+        font-size: 12px;
+    }
+
+    .wg-history-title {
+        font-size: 21px;
+    }
+
+    .wg-history-table th,
+    .wg-history-table td {
+        padding: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-clear-history {
+        transition: none;
+    }
+}

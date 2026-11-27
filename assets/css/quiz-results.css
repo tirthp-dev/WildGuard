@@ -1,0 +1,235 @@
+/* WildGuard Advanced Quiz Results */
+
+#result.wg-result {
+    display: block;
+    background: #ffffff;
+    border: 1px solid #d4e9d4;
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 30px;
+    color: #333;
+    font-size: 1rem;
+    font-weight: normal;
+    box-sizing: border-box;
+}
+
+.wg-result-title {
+    color: #2e7d32;
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.wg-result-subtitle {
+    text-align: center;
+    color: #666;
+}
+
+.wg-score-ring {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    margin: 25px auto;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(
+        #388e3c var(--score, 0%),
+        #e4ebe4 0
+    );
+}
+
+.wg-score-inner {
+    width: 145px;
+    height: 145px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.wg-score-percent {
+    font-size: 38px;
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+.wg-score-text {
+    font-size: 15px;
+    color: #555;
+}
+
+.wg-rank {
+    text-align: center;
+    color: #2e7d32;
+    margin-bottom: 5px;
+}
+
+.wg-rank-message {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.wg-result-stats,
+.wg-result-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.wg-stat {
+    padding: 16px 8px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.wg-stat strong {
+    display: block;
+    font-size: 26px;
+}
+
+.wg-stat span {
+    font-size: 14px;
+}
+
+.wg-stat-correct {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.wg-stat-incorrect {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.wg-stat-skipped {
+    background: #eeeeee;
+    color: #555;
+}
+
+.wg-detail {
+    background: #f5f7f3;
+    padding: 12px 5px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.wg-detail span {
+    display: block;
+    color: #666;
+    font-size: 13px;
+}
+
+.wg-detail strong {
+    display: block;
+    margin-top: 5px;
+    text-transform: capitalize;
+}
+
+.wg-review-heading {
+    text-align: left;
+    color: #1e4620;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+    margin-top: 25px;
+}
+
+.wg-review-card {
+    text-align: left;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 10px;
+    border-left: 5px solid;
+    overflow-wrap: anywhere;
+}
+
+.wg-review-correct {
+    background: #f1f8f2;
+    border-color: #388e3c;
+}
+
+.wg-review-incorrect {
+    background: #fff4f4;
+    border-color: #d32f2f;
+}
+
+.wg-review-skipped {
+    background: #f5f5f5;
+    border-color: #757575;
+}
+
+.wg-review-status {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.wg-review-question {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.wg-review-answer {
+    margin: 8px 0;
+    font-size: 15px;
+}
+
+.wg-correct-answer {
+    color: #2e7d32;
+}
+
+.wg-explanation {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.wg-result-btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 8px;
+    background: #2e7d32;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.wg-result-btn:hover {
+    background: #1b5e20;
+}
+
+.wg-result-btn:focus-visible {
+    outline: 3px solid #81c784;
+    outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+    #result.wg-result {
+        padding: 15px;
+    }
+
+    .wg-result-stats,
+    .wg-result-details {
+        gap: 6px;
+    }
+
+    .wg-stat strong {
+        font-size: 20px;
+    }
+
+    .wg-stat span {
+        font-size: 12px;
+    }
+
+    .wg-result-title {
+        font-size: 22px;
+    }
+}

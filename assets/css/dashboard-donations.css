@@ -1,0 +1,353 @@
+
+/* ==========================================
+   WildGuard - Dashboard Donation Statistics
+   Phase 2.3.6D.2
+========================================== */
+
+/* Main Donation Section */
+
+.wg-dashboard-donations {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+    margin: 30px 0;
+    padding: 28px;
+    background: #fbf8f2;
+    color: #29291f;
+    border: 1px solid #d6d9ce;
+    border-radius: 14px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.wg-dashboard-donations,
+.wg-dashboard-donations * {
+    box-sizing: border-box;
+}
+
+.wg-dashboard-donations[hidden] {
+    display: none !important;
+}
+
+/* Section Header */
+
+.wg-dashboard-donations .wg-dd-header h2 {
+    margin: 0 0 8px;
+    color: #29291f;
+    font-size: 26px;
+    line-height: 1.4;
+}
+
+.wg-dd-header p {
+    margin: 0 0 20px;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Personalized Contribution Message */
+
+.wg-dd-message {
+    margin: 0 0 22px;
+    padding: 14px 16px;
+    background: #e5eddd;
+    color: #344b2e;
+    border-left: 4px solid #526b42;
+    border-radius: 7px;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Statistics Grid */
+
+.wg-dd-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* Individual Statistics Card */
+
+.wg-dd-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    gap: 10px;
+    padding: 22px;
+    background: #eeece6;
+    border: 1px solid #dedbd2;
+    border-radius: 11px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.wg-dd-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #829574;
+    box-shadow: 0 5px 15px rgba(52, 75, 46, 0.08);
+}
+
+/* Statistics Icon */
+
+.wg-dd-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: #e5eddd;
+    border-radius: 9px;
+    font-size: 25px;
+}
+
+/* Statistics Label */
+
+.wg-dd-stat-label {
+    color: #62665b;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* Statistics Value */
+
+.wg-dd-stat-value {
+    max-width: 100%;
+    color: #526b42;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+/* Statistics Description */
+
+.wg-dd-stat-description {
+    color: #62665b;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Donation Button Container */
+
+.wg-dd-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: 25px;
+}
+
+/* Make a Donation Button */
+
+.wg-dashboard-donations .wg-dd-donate-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 25px;
+    background: #526b42;
+    color: #ffffff;
+    border: 1px solid #526b42;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.5;
+    transition: background 0.2s ease;
+}
+
+.wg-dashboard-donations .wg-dd-donate-btn:hover {
+    background: #344b2e;
+    border-color: #344b2e;
+    color: #ffffff;
+}
+
+.wg-dd-donate-btn:focus-visible {
+    outline: 3px solid #829574;
+    outline-offset: 3px;
+}
+
+/* Educational Disclaimer */
+
+.wg-dd-disclaimer {
+    margin: 22px 0 0;
+    padding-top: 15px;
+    border-top: 1px solid #dedbd2;
+    color: #62665b;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Tablet Responsiveness */
+
+@media (max-width: 900px) {
+    .wg-dd-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wg-dashboard-donations {
+        padding: 22px;
+    }
+
+    .wg-dd-stat-card {
+        padding: 18px;
+    }
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 480px) {
+    .wg-dashboard-donations {
+        margin: 20px 0;
+        padding: 15px;
+    }
+
+    .wg-dashboard-donations .wg-dd-header h2 {
+        font-size: 21px;
+    }
+
+    .wg-dd-stats-grid {
+        gap: 10px;
+    }
+
+    .wg-dd-stat-card {
+        padding: 13px;
+        gap: 8px;
+    }
+
+    .wg-dd-stat-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 21px;
+    }
+
+    .wg-dd-stat-value {
+        font-size: 22px;
+    }
+
+    .wg-dd-stat-label {
+        font-size: 12px;
+    }
+
+    .wg-dd-stat-description {
+        font-size: 11px;
+    }
+
+    .wg-dashboard-donations .wg-dd-donate-btn {
+        width: 100%;
+    }
+}
+
+/* Small Mobile Devices */
+
+@media (max-width: 360px) {
+    .wg-dd-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-dd-stat-card,
+    .wg-dd-donate-btn {
+        transition: none;
+    }
+
+    .wg-dd-stat-card:hover {
+        transform: none;
+    }
+}
+
+
+/* ==========================================
+   WildGuard - Dashboard Donation History
+   Phase 2.3.6D.3
+========================================== */
+
+/* Dashboard History Container */
+
+.wg-dashboard-history.wg-history-section {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    grid-column: 1 / -1;
+    margin: 0 0 30px;
+    padding: 28px;
+}
+
+/* Hide History for Logged-Out Users */
+
+.wg-dashboard-history[hidden] {
+    display: none !important;
+}
+
+/* Hide Duplicate Donation Statistics */
+
+.wg-dashboard-history .wg-history-stats[hidden] {
+    display: none !important;
+}
+
+/* Match Dashboard Heading */
+
+.wg-dashboard-history .wg-history-header h2 {
+    font-size: 26px;
+    line-height: 1.4;
+}
+
+/* Dashboard History Owner */
+
+.wg-dashboard-history .wg-history-owner {
+    margin-bottom: 22px;
+}
+
+/* Prevent Filter and Card Overflow */
+
+.wg-dashboard-history .wg-history-controls,
+.wg-dashboard-history .wg-history-list,
+.wg-dashboard-history .wg-history-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Responsive Dashboard Filter Grid */
+
+.wg-dashboard-history .wg-history-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Tablet Responsiveness */
+
+@media (max-width: 900px) {
+    .wg-dashboard-history.wg-history-section {
+        padding: 22px;
+    }
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 480px) {
+    .wg-dashboard-history.wg-history-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .wg-dashboard-history .wg-history-header h2 {
+        font-size: 21px;
+    }
+
+    .wg-dashboard-history .wg-history-filter-grid {
+        gap: 10px;
+    }
+}
+
+/* Small Mobile Devices */
+
+@media (max-width: 360px) {
+    .wg-dashboard-history .wg-history-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

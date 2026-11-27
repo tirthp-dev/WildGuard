@@ -1,0 +1,731 @@
+
+/* ==========================================
+   WildGuard - Donation Enhancements
+========================================== */
+
+
+/* General Layout */
+
+.wg-donation-page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 80px 20px 20px;
+    background-color: #000000;
+}
+
+.wg-donation-page *,
+.wg-donation-page *::before,
+.wg-donation-page *::after {
+    box-sizing: border-box;
+}
+
+.wg-donation-page [hidden] {
+    display: none !important;
+}
+
+.wg-donation-page > .wg-back-home {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    margin: 0;
+    z-index: 100;
+    background: #deddd8;
+    color: #000000;
+}
+
+.wg-donation-container {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto 20px;
+    padding: 35px;
+}
+
+.wg-donation-container h1 {
+    font-size: 36px;
+    margin: 5px 0 20px;
+}
+
+.wg-donation-heading {
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+
+/* Demo Disclaimer */
+
+.wg-donation-disclaimer {
+    background: #f5eee1;
+    border: 1px solid #d8c9ae;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #665436;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+/* Two-Column Layout */
+
+.wg-donation-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 35px;
+    align-items: start;
+}
+
+.wg-donation-details {
+    min-width: 0;
+}
+
+.wg-donation-section {
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid #c8c8c0;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 0 0 22px;
+    min-width: 0;
+}
+
+.wg-donation-section h2 {
+    font-size: 22px;
+    margin: 0 0 20px;
+}
+
+.wg-donation-description {
+    font-size: 13px;
+    color: #62665b;
+    line-height: 1.6;
+    margin: 0 0 18px;
+}
+
+
+/* Personal Information Fields */
+
+.wg-donation-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.wg-donation-field:last-child {
+    margin-bottom: 0;
+}
+
+.wg-donation-field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.wg-donation-field input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    background-color: bisque;
+    border: 1px solid #b9aa96;
+    border-radius: 6px;
+    color: #000000;
+    font-family: inherit;
+    font-size: 15px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.wg-donation-field input:focus {
+    outline: none;
+    border-color: #526b42;
+    box-shadow: 0 0 0 3px rgba(82, 107, 66, 0.15);
+}
+
+
+/* Donation Amount Buttons */
+
+.wg-amount-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.wg-amount-btn {
+    min-height: 48px;
+    padding: 12px 8px;
+    background: bisque;
+    color: #000000;
+    border: 1px solid #b9aa96;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.wg-amount-btn:hover {
+    background: #f4d6b0;
+    transform: translateY(-2px);
+}
+
+.wg-amount-btn.is-selected {
+    background: #526b42;
+    border-color: #526b42;
+    color: #ffffff;
+}
+
+.wg-amount-btn.is-selected:hover {
+    background: #435b35;
+}
+
+
+/* Custom Amount */
+
+#customAmountContainer {
+    margin-top: 20px;
+}
+
+#customAmount[aria-invalid="true"] {
+    border-color: #b33a32;
+}
+
+
+/* Error Messages */
+
+.wg-donation-error {
+    color: #a32929;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 8px 0 0;
+}
+
+.wg-donation-error:empty,
+.wg-donation-message:empty {
+    display: none;
+}
+
+
+/* Payment Method Section */
+
+.wg-payment-section legend {
+    font-size: 22px;
+    font-weight: 700;
+    color: #000000;
+    padding: 0 8px;
+}
+
+.wg-payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #eeece6;
+    border: 1px solid #d0cec5;
+    border-radius: 7px;
+    padding: 13px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.wg-payment-option:last-child {
+    margin-bottom: 0;
+}
+
+.wg-payment-option:hover {
+    background: #e6e9df;
+}
+
+.wg-payment-option.is-selected {
+    background: #e5eddd;
+    border-color: #526b42;
+}
+
+.wg-payment-option input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    padding: 0;
+    flex-shrink: 0;
+    accent-color: #526b42;
+}
+
+.wg-payment-option span {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* Donation Summary */
+
+.wg-donation-summary {
+    position: sticky;
+    top: 20px;
+    background: #fbf8f2;
+    border: 1px solid #c8c8c0;
+    border-radius: 14px;
+    padding: 28px;
+    min-width: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.wg-summary-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.wg-donation-summary h2 {
+    color: #344b2e;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.wg-summary-description {
+    color: #62665b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+
+/* Summary Information */
+
+.wg-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #e4e0d7;
+    font-size: 14px;
+}
+
+.wg-summary-row span {
+    color: #62665b;
+}
+
+.wg-summary-row strong {
+    color: #29291f;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* Total Contribution */
+
+.wg-donation-total {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 24px 0;
+    padding: 20px;
+    background: #e8eee1;
+    border-radius: 10px;
+}
+
+.wg-donation-total span {
+    font-size: 14px;
+    color: #526b42;
+}
+
+.wg-donation-total strong {
+    color: #344b2e;
+    font-size: clamp(26px, 3vw, 36px);
+    overflow-wrap: anywhere;
+}
+
+
+/* Proceed Button */
+
+.wg-donation-submit {
+    width: 100%;
+    min-height: 48px;
+    padding: 15px;
+    background: #526b42;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.wg-donation-submit:hover:not(:disabled) {
+    background: #3f5632;
+}
+
+.wg-donation-submit:disabled {
+    background: #a4ad9d;
+    cursor: not-allowed;
+}
+
+
+/* Donation Messages */
+
+.wg-donation-message {
+    padding: 12px;
+    border-radius: 6px;
+    margin: 15px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.wg-donation-message.success {
+    background: #e5eddd;
+    color: #344b2e;
+}
+
+.wg-donation-message.error {
+    background: #f8e2df;
+    color: #a32929;
+}
+
+.wg-summary-notice {
+    color: #62665b;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.7;
+    margin: 18px 0 0;
+}
+
+
+/* Keyboard Accessibility */
+
+.wg-donation-page button:focus-visible,
+.wg-donation-page a:focus-visible,
+.wg-payment-option input:focus-visible {
+    outline: 3px solid #526b42;
+    outline-offset: 3px;
+}
+
+
+/* Tablet Responsiveness */
+
+@media (max-width: 1000px) {
+
+    .wg-donation-container {
+        padding: 25px;
+    }
+
+    .wg-donation-layout {
+        gap: 20px;
+        grid-template-columns:
+            minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+
+    .wg-donation-section,
+    .wg-donation-summary {
+        padding: 20px;
+    }
+
+    .wg-summary-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .wg-summary-row strong {
+        text-align: left;
+    }
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 768px) {
+
+    .wg-donation-page {
+        padding: 75px 12px 12px;
+    }
+
+    .wg-donation-container {
+        padding: 18px;
+    }
+
+    .wg-donation-container h1 {
+        font-size: 30px;
+    }
+
+    .wg-donation-heading {
+        font-size: 19px;
+    }
+
+    .wg-donation-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .wg-donation-summary {
+        position: static;
+    }
+
+    .wg-donation-section,
+    .wg-donation-summary {
+        padding: 18px;
+    }
+
+    .wg-donation-field input {
+        font-size: 16px;
+    }
+
+    .wg-summary-row {
+        flex-direction: row;
+    }
+
+    .wg-summary-row strong {
+        text-align: right;
+    }
+
+}
+
+
+/* Small Mobile Devices */
+
+@media (max-width: 420px) {
+
+    .wg-donation-container {
+        padding: 12px;
+    }
+
+    .wg-amount-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .wg-donation-section,
+    .wg-donation-summary {
+        padding: 15px;
+    }
+
+    .wg-donation-section h2,
+    .wg-payment-section legend {
+        font-size: 19px;
+    }
+
+    .wg-summary-row {
+        font-size: 13px;
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wg-donation-page * {
+        transition: none !important;
+    }
+
+    .wg-amount-btn:hover {
+        transform: none;
+    }
+
+}
+
+
+/* ==========================================
+   Phase 2.3.3 - Donation Categories
+   and Form Validation
+========================================== */
+
+
+/* Donor Account Notice */
+
+.wg-donor-account-notice {
+    background: #e5eddd;
+    color: #344b2e;
+    border: 1px solid #c4d2b9;
+    border-radius: 7px;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 0 0 20px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Donation Category Grid */
+
+.wg-category-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+
+/* Donation Category Card */
+
+.wg-category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    min-height: 170px;
+    padding: 18px;
+    background: #eeece6;
+    border: 2px solid #d0cec5;
+    border-radius: 10px;
+    text-align: left;
+    font-family: inherit;
+    color: #29291f;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.wg-category-card:hover {
+    background: #e6e9df;
+    transform: translateY(-3px);
+}
+
+
+/* Selected Category */
+
+.wg-category-card.is-selected {
+    background: #e5eddd;
+    border-color: #526b42;
+}
+
+.wg-category-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+}
+
+.wg-category-icon {
+    font-size: 32px;
+    line-height: 1.3;
+}
+
+.wg-category-check {
+    width: 23px;
+    height: 23px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #a7afa0;
+    border-radius: 50%;
+    color: transparent;
+    font-size: 14px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.wg-category-card.is-selected
+.wg-category-check {
+    background: #526b42;
+    border-color: #526b42;
+    color: #ffffff;
+}
+
+.wg-category-name {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.wg-category-description {
+    color: #62665b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* Form Validation */
+
+.wg-donation-field-error {
+    display: block;
+    color: #a32929;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.wg-donation-field-error:empty {
+    display: none;
+}
+
+.wg-donation-field input.is-invalid {
+    border-color: #b33a32;
+    background-color: #fff0eb;
+}
+
+.wg-donation-field input.is-valid {
+    border-color: #526b42;
+}
+
+.wg-donation-field input.is-invalid:focus {
+    box-shadow:
+        0 0 0 3px rgba(179, 58, 50, 0.12);
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 480px) {
+
+    .wg-category-grid {
+        gap: 10px;
+    }
+
+    .wg-category-card {
+        padding: 12px;
+        min-height: 165px;
+    }
+
+    .wg-category-icon {
+        font-size: 26px;
+    }
+
+    .wg-category-name {
+        font-size: 13px;
+    }
+
+    .wg-category-description {
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .wg-category-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .wg-category-card {
+        min-height: auto;
+    }
+
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wg-category-card {
+        transition: none;
+    }
+
+    .wg-category-card:hover {
+        transform: none;
+    }
+
+}

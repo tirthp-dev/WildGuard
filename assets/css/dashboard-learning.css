@@ -1,0 +1,570 @@
+
+/* ========================================
+   WildGuard - Personalized Learning UI
+======================================== */
+
+.wg-learning-section {
+    margin-top: 35px;
+    margin-bottom: 35px;
+}
+
+.wg-learning-section,
+.wg-learning-section * {
+    box-sizing: border-box;
+}
+
+.wg-learning-heading {
+    margin-bottom: 20px;
+}
+
+.wg-learning-heading h2 {
+    font-size: 25px;
+    color: #29291f;
+    margin: 0 0 8px;
+}
+
+.wg-learning-heading p {
+    color: #73766b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* Statistics Grid */
+
+.wg-learning-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.wg-learning-stat {
+    background: #ffffff;
+    border: 1px solid #e4e0d7;
+    border-radius: 12px;
+    padding: 24px;
+    min-width: 0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.wg-learning-stat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+.wg-stat-icon {
+    display: block;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.wg-learning-stat strong {
+    display: block;
+    font-size: 29px;
+    color: #344b2e;
+    overflow-wrap: anywhere;
+    margin-bottom: 7px;
+}
+
+.wg-learning-stat-label {
+    color: #73766b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Learning Panels */
+
+.wg-learning-panel {
+    background: #ffffff;
+    border: 1px solid #e4e0d7;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.wg-learning-panel h3 {
+    color: #29291f;
+}
+
+.wg-panel-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.wg-panel-description {
+    color: #73766b;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0 0 20px;
+}
+
+
+/* Chart Controls */
+
+.wg-chart-controls {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.wg-chart-control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.wg-chart-control-group label {
+    font-size: 13px;
+    color: #62665b;
+    font-weight: bold;
+}
+
+.wg-chart-controls select {
+    padding: 10px 14px;
+    border: 1px solid #d5d9ce;
+    border-radius: 6px;
+    background: #f7f8f4;
+    color: #344b2e;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+
+/* SVG Performance Chart */
+
+.wg-performance-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+}
+
+.wg-chart-gridline {
+    stroke: #e3e7dd;
+    stroke-width: 1;
+}
+
+.wg-chart-label {
+    fill: #73766b;
+    font-size: 12px;
+}
+
+.wg-chart-axis-title {
+    fill: #62665b;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.wg-chart-area {
+    fill: #e5eddd;
+    opacity: 0.8;
+}
+
+.wg-chart-line {
+    fill: none;
+    stroke: #526b42;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.wg-chart-point {
+    fill: #526b42;
+    stroke: #ffffff;
+    stroke-width: 2;
+    cursor: crosshair;
+}
+
+.wg-chart-point:hover {
+    fill: #344b2e;
+    stroke: #a5b69a;
+    stroke-width: 3;
+}
+
+.wg-chart-summary {
+    text-align: center;
+    font-size: 13px;
+    color: #62665b;
+    line-height: 1.5;
+    margin: 15px 0 0;
+}
+
+
+/* Recent Quiz Attempts */
+
+.wg-attempt-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eeeee7;
+}
+
+.wg-attempt-row:last-child {
+    border-bottom: none;
+}
+
+.wg-attempt-info {
+    min-width: 0;
+}
+
+.wg-attempt-info h3 {
+    font-size: 16px;
+    margin: 0 0 7px;
+}
+
+.wg-attempt-info p {
+    font-size: 12px;
+    color: #73766b;
+    line-height: 1.6;
+    margin: 3px 0;
+    overflow-wrap: anywhere;
+}
+
+.wg-attempt-score {
+    font-size: 21px;
+    padding: 10px 13px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.wg-score-high {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.wg-score-medium {
+    background: #fff3df;
+    color: #936219;
+}
+
+.wg-score-low {
+    background: #fce9e7;
+    color: #a93a32;
+}
+
+
+/* Empty State */
+
+.wg-learning-empty {
+    background: #f6f7f2;
+    border: 1px dashed #cfd7c6;
+    border-radius: 10px;
+    text-align: center;
+    padding: 35px 18px;
+}
+
+.wg-learning-empty h3 {
+    color: #526b42;
+    font-size: 17px;
+    margin: 0 0 10px;
+}
+
+.wg-learning-empty p {
+    color: #73766b;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* Start Quiz Button */
+
+.wg-learning-action {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.wg-learning-button {
+    display: inline-block;
+    background: #4c5941;
+    color: #ffffff;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.wg-learning-button:hover {
+    background: #657658;
+}
+
+.wg-learning-button:focus-visible,
+.wg-chart-controls select:focus-visible {
+    outline: 3px solid #91aa7c;
+    outline-offset: 3px;
+}
+
+
+/* Tablet Responsiveness */
+
+@media (max-width: 900px) {
+
+    .wg-learning-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .wg-learning-heading h2 {
+        font-size: 22px;
+    }
+
+    .wg-learning-stats {
+        gap: 12px;
+    }
+
+    .wg-learning-stat {
+        padding: 16px;
+    }
+
+    .wg-learning-stat strong {
+        font-size: 23px;
+    }
+
+    .wg-learning-stat-label {
+        font-size: 12px;
+    }
+
+    .wg-stat-icon {
+        font-size: 23px;
+    }
+
+    .wg-learning-panel {
+        padding: 16px;
+    }
+
+    .wg-panel-title {
+        font-size: 18px;
+    }
+
+    .wg-chart-controls {
+        align-items: stretch;
+    }
+
+    .wg-chart-control-group {
+        flex: 1 1 120px;
+        min-width: 0;
+    }
+
+    .wg-chart-controls select {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .wg-chart-label {
+        font-size: 16px;
+    }
+
+    .wg-chart-axis-title {
+        font-size: 16px;
+    }
+
+    .wg-attempt-row {
+        gap: 10px;
+    }
+
+    .wg-attempt-score {
+        font-size: 17px;
+        padding: 8px;
+    }
+
+    .wg-learning-button {
+        display: block;
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .wg-learning-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wg-learning-stat,
+    .wg-learning-button {
+        transition: none;
+    }
+
+    .wg-learning-stat:hover {
+        transform: none;
+    }
+
+}
+
+
+/* ========================================
+   Interactive Graph Point Selection
+======================================== */
+
+.wg-chart-point-group {
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.wg-chart-hit-area {
+    pointer-events: all;
+}
+
+.wg-chart-point-group:focus-visible {
+    outline: none;
+}
+
+.wg-chart-point-group:focus-visible .wg-chart-point {
+    stroke: #91aa7c;
+    stroke-width: 4;
+}
+
+
+/* Selected Graph Point */
+
+.wg-chart-point.wg-point-selected {
+    fill: #344b2e;
+    stroke: #b5c9a6;
+    stroke-width: 4;
+}
+
+
+/* Vertical Selection Indicator */
+
+.wg-chart-selection-line {
+    stroke: #91a583;
+    stroke-width: 1.5;
+    stroke-dasharray: 5 5;
+    pointer-events: none;
+}
+
+
+/* Selected Percentage Label */
+
+.wg-chart-selected-value {
+    fill: #344b2e;
+    font-size: 15px;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+
+/* Selected Attempt Information Panel */
+
+.wg-selected-attempt {
+    background: #f6f8f3;
+    border: 1px solid #dce5d4;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.wg-selected-heading {
+    font-size: 20px;
+    color: #344b2e;
+    margin: 0 0 7px;
+}
+
+.wg-selected-date {
+    font-size: 13px;
+    color: #73766b;
+    margin: 0 0 20px;
+}
+
+
+/* Attempt Statistics Grid */
+
+.wg-selected-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.wg-selected-stat {
+    background: #ffffff;
+    border: 1px solid #e1e7db;
+    border-radius: 8px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.wg-selected-stat span {
+    display: block;
+    color: #73766b;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.wg-selected-stat strong {
+    display: block;
+    color: #344b2e;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .wg-selected-attempt {
+        padding: 15px;
+    }
+
+    .wg-selected-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .wg-selected-stat {
+        padding: 12px;
+    }
+
+    .wg-selected-stat strong {
+        font-size: 18px;
+    }
+
+    .wg-selected-heading {
+        font-size: 18px;
+    }
+
+    .wg-chart-selected-value {
+        font-size: 19px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .wg-selected-stat {
+        padding: 10px;
+    }
+
+    .wg-selected-stat strong {
+        font-size: 16px;
+    }
+
+}

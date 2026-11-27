@@ -1,0 +1,450 @@
+
+/* ========================================
+   WildGuard - Achievements and Analysis
+======================================== */
+
+.wg-achievements-section,
+.wg-analysis-section {
+    margin: 35px 0;
+}
+
+.wg-achievements-section *,
+.wg-analysis-section * {
+    box-sizing: border-box;
+}
+
+
+/* Overall Achievement Progress */
+
+.wg-achievement-summary {
+    background: #ffffff;
+    border: 1px solid #e4e0d7;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.wg-achievement-summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.wg-achievement-percentage {
+    color: #526b42;
+    font-size: 28px;
+}
+
+.wg-achievement-summary p {
+    color: #73766b;
+    font-size: 13px;
+    margin: 12px 0 0;
+}
+
+
+/* Achievement Grid */
+
+.wg-achievement-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.wg-achievement-card {
+    border: 1px solid #e4e0d7;
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.wg-achievement-unlocked {
+    background: #ffffff;
+    border-color: #b9cbaa;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.wg-achievement-unlocked:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.08);
+}
+
+.wg-achievement-locked {
+    background: #f0f0eb;
+    border-color: #dedfd7;
+}
+
+
+/* Achievement Header */
+
+.wg-achievement-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.wg-achievement-icon {
+    font-size: 34px;
+}
+
+.wg-achievement-locked .wg-achievement-icon {
+    filter: grayscale(100%);
+    opacity: 0.65;
+}
+
+.wg-achievement-status {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 9px;
+    border-radius: 20px;
+}
+
+.wg-achievement-unlocked .wg-achievement-status {
+    background: #e8f1e1;
+    color: #3c6030;
+}
+
+.wg-achievement-locked .wg-achievement-status {
+    background: #e3e3dd;
+    color: #62665b;
+}
+
+
+/* Achievement Text */
+
+.wg-achievement-card h3 {
+    color: #344b2e;
+    font-size: 17px;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.wg-achievement-description {
+    color: #62665b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 18px;
+    flex: 1;
+}
+
+.wg-achievement-progress-text {
+    color: #62665b;
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 10px 0 0;
+}
+
+.wg-achievement-unlocked
+.wg-achievement-progress-text {
+    color: #3c6030;
+    font-weight: bold;
+}
+
+
+/* Shared Progress Bar Styles */
+
+.wg-achievement-progress,
+.wg-achievement-overall-progress,
+.wg-analysis-progress {
+    display: block;
+    width: 100%;
+    border: none;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #e1e5db;
+}
+
+.wg-achievement-progress {
+    height: 8px;
+}
+
+.wg-achievement-overall-progress {
+    height: 12px;
+}
+
+.wg-analysis-progress {
+    height: 11px;
+}
+
+.wg-achievement-progress::-webkit-progress-bar,
+.wg-achievement-overall-progress::-webkit-progress-bar,
+.wg-analysis-progress::-webkit-progress-bar {
+    background: #e1e5db;
+    border-radius: 20px;
+}
+
+.wg-achievement-progress::-webkit-progress-value,
+.wg-achievement-overall-progress::-webkit-progress-value,
+.wg-analysis-progress::-webkit-progress-value {
+    background: #526b42;
+    border-radius: 20px;
+}
+
+.wg-achievement-progress::-moz-progress-bar,
+.wg-achievement-overall-progress::-moz-progress-bar,
+.wg-analysis-progress::-moz-progress-bar {
+    background: #526b42;
+    border-radius: 20px;
+}
+
+.wg-achievement-locked
+.wg-achievement-progress::-webkit-progress-value {
+    background: #9ca68e;
+}
+
+.wg-achievement-locked
+.wg-achievement-progress::-moz-progress-bar {
+    background: #9ca68e;
+}
+
+
+/* Difficulty Analysis */
+
+.wg-analysis-comparison {
+    background: #ffffff;
+    border: 1px solid #e4e0d7;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.wg-analysis-row {
+    padding: 17px 0;
+    border-bottom: 1px solid #eeeee7;
+}
+
+.wg-analysis-row:first-child {
+    padding-top: 0;
+}
+
+.wg-analysis-row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.wg-analysis-row-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #344b2e;
+}
+
+.wg-analysis-details {
+    color: #73766b;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 10px 0 0;
+}
+
+
+/* Difficulty Bar Colors */
+
+.wg-analysis-easy::-webkit-progress-value {
+    background: #64884e;
+}
+
+.wg-analysis-easy::-moz-progress-bar {
+    background: #64884e;
+}
+
+.wg-analysis-medium::-webkit-progress-value {
+    background: #c69a48;
+}
+
+.wg-analysis-medium::-moz-progress-bar {
+    background: #c69a48;
+}
+
+.wg-analysis-hard::-webkit-progress-value {
+    background: #b86a52;
+}
+
+.wg-analysis-hard::-moz-progress-bar {
+    background: #b86a52;
+}
+
+.wg-analysis-mixed::-webkit-progress-value {
+    background: #718a9c;
+}
+
+.wg-analysis-mixed::-moz-progress-bar {
+    background: #718a9c;
+}
+
+
+/* Strength and Weakness Cards */
+
+.wg-insight-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.wg-insight-card {
+    background: #ffffff;
+    border: 1px solid #e4e0d7;
+    border-radius: 12px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.wg-insight-strong {
+    border-left: 4px solid #64884e;
+}
+
+.wg-insight-weak {
+    border-left: 4px solid #c69a48;
+}
+
+.wg-insight-card h3 {
+    font-size: 25px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.wg-insight-strong h3 {
+    color: #526b42;
+}
+
+.wg-insight-weak h3 {
+    color: #936219;
+}
+
+.wg-insight-card p {
+    font-size: 13px;
+    color: #73766b;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* Recommendation Card */
+
+.wg-recommendation-card {
+    background: #f0f4e9;
+    border: 1px solid #d5dfca;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.wg-recommendation-card h3 {
+    color: #344b2e;
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.wg-recommendation-card p {
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 20px;
+}
+
+
+/* Tablet Responsiveness */
+
+@media (max-width: 1000px) {
+
+    .wg-achievement-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+
+    .wg-achievement-grid {
+        gap: 10px;
+    }
+
+    .wg-achievement-card {
+        padding: 14px;
+    }
+
+    .wg-achievement-header {
+        align-items: flex-start;
+    }
+
+    .wg-achievement-icon {
+        font-size: 28px;
+    }
+
+    .wg-achievement-status {
+        font-size: 10px;
+        padding: 5px 7px;
+    }
+
+    .wg-achievement-card h3 {
+        font-size: 15px;
+    }
+
+    .wg-achievement-description {
+        font-size: 12px;
+    }
+
+    .wg-achievement-summary,
+    .wg-analysis-comparison,
+    .wg-recommendation-card {
+        padding: 17px;
+    }
+
+    .wg-insight-grid {
+        gap: 10px;
+    }
+
+    .wg-insight-card {
+        padding: 15px;
+    }
+
+    .wg-insight-card h3 {
+        font-size: 19px;
+    }
+
+    .wg-achievement-percentage {
+        font-size: 23px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .wg-achievement-grid,
+    .wg-insight-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wg-achievement-card {
+        transition: none;
+    }
+
+    .wg-achievement-unlocked:hover {
+        transform: none;
+    }
+
+}

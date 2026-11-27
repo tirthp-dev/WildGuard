@@ -1,0 +1,31 @@
+/* Common Back to Home button */
+
+body a.wg-back-home {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    background-color: #29291f !important;
+    color: #fbf8f2 !important;
+    text-decoration: none !important;
+    padding: 12px 22px;
+    margin: 20px;
+    border-radius: 6px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+    width: fit-content;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+body a.wg-back-home:hover {
+    background-color: #52643b !important;
+    color: #ffffff !important;
+}
+
+body a.wg-back-home:focus-visible {
+    outline: 3px solid #52643b;
+    outline-offset: 3px;
+}

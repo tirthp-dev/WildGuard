@@ -1,0 +1,368 @@
+
+/* ==========================================
+   WildGuard - Contribution Growth Graph
+   Phase 2.3.7B
+========================================== */
+
+.wg-growth-section {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+    margin: 0 0 30px;
+    padding: 28px;
+    background: #fbf8f2;
+    color: #29291f;
+    border: 1px solid #d6d9ce;
+    border-radius: 14px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.wg-growth-section,
+.wg-growth-section * {
+    box-sizing: border-box;
+}
+
+.wg-growth-section[hidden],
+.wg-growth-section [hidden] {
+    display: none !important;
+}
+
+/* Graph Header */
+
+.wg-growth-header {
+    margin-bottom: 24px;
+}
+
+.wg-growth-header h2 {
+    margin: 0 0 8px;
+    color: #29291f;
+    font-size: 26px;
+    line-height: 1.4;
+}
+
+.wg-growth-header p {
+    margin: 0;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Contribution Summary */
+
+.wg-growth-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.wg-growth-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 20px;
+    background: #e5eddd;
+    border: 1px solid #d0dbc7;
+    border-radius: 10px;
+}
+
+.wg-growth-summary-card span {
+    color: #62665b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wg-growth-summary-card strong {
+    color: #526b42;
+    font-size: 29px;
+    overflow-wrap: anywhere;
+}
+
+/* Graph Container */
+
+.wg-growth-chart-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #dedbd2;
+    border-radius: 10px;
+    scrollbar-color: #829574 #eeece6;
+    scrollbar-width: thin;
+}
+
+.wg-growth-svg {
+    display: block;
+    max-width: none;
+    margin: 0 auto;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Graph Grid Lines */
+
+.wg-growth-grid-line {
+    stroke: #d6d9ce;
+    stroke-width: 1;
+    stroke-dasharray: 5 5;
+}
+
+/* Axis Labels */
+
+.wg-growth-axis-label {
+    fill: #62665b;
+    font-size: 12px;
+}
+
+.wg-growth-axis-title {
+    fill: #526b42;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Graph Area */
+
+.wg-growth-area {
+    fill: #829574;
+    opacity: 0.18;
+}
+
+/* Contribution Growth Line */
+
+.wg-growth-line {
+    fill: none;
+    stroke: #526b42;
+    stroke-width: 3;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+}
+
+/* Interactive Graph Points */
+
+.wg-growth-point {
+    cursor: pointer;
+    outline: none;
+}
+
+.wg-growth-hit-area {
+    fill: transparent;
+}
+
+.wg-growth-dot {
+    fill: #829574;
+    stroke: #ffffff;
+    stroke-width: 2;
+    transition: fill 0.2s ease, r 0.2s ease;
+}
+
+.wg-growth-focus-ring {
+    fill: none;
+    stroke: #526b42;
+    stroke-width: 2;
+    opacity: 0;
+}
+
+.wg-growth-point:hover .wg-growth-dot,
+.wg-growth-point.is-selected .wg-growth-dot {
+    fill: #344b2e;
+    r: 8px;
+}
+
+.wg-growth-point.is-selected .wg-growth-focus-ring,
+.wg-growth-point:focus-visible .wg-growth-focus-ring {
+    opacity: 1;
+}
+
+/* Graph Instructions */
+
+.wg-growth-instructions {
+    margin: 14px 0 20px;
+    color: #62665b;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Selected Donation Details */
+
+.wg-growth-details {
+    padding: 22px;
+    background: #eeece6;
+    border: 1px solid #dedbd2;
+    border-radius: 10px;
+}
+
+.wg-growth-details h3 {
+    margin: 0 0 16px;
+    color: #344b2e;
+    font-size: 19px;
+}
+
+.wg-growth-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 12px 0;
+    border-bottom: 1px solid #d6d9ce;
+    font-size: 14px;
+}
+
+.wg-growth-detail-row:last-child {
+    border-bottom: none;
+}
+
+.wg-growth-detail-row span {
+    flex: 1;
+    color: #62665b;
+}
+
+.wg-growth-detail-row strong {
+    flex: 1;
+    min-width: 0;
+    color: #344b2e;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Empty Contribution History */
+
+.wg-growth-empty {
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.wg-growth-empty-icon {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 44px;
+}
+
+.wg-growth-empty h3 {
+    margin: 0 0 12px;
+    color: #344b2e;
+    font-size: 20px;
+}
+
+.wg-growth-empty p {
+    max-width: 480px;
+    margin: 0 auto 20px;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Make a Donation Button */
+
+.wg-growth-donate-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    background: #526b42;
+    color: #ffffff;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.wg-growth-donate-btn:hover {
+    background: #344b2e;
+    color: #ffffff;
+}
+
+.wg-growth-donate-btn:focus-visible {
+    outline: 3px solid #829574;
+    outline-offset: 3px;
+}
+
+/* Educational Disclaimer */
+
+.wg-growth-disclaimer {
+    margin: 20px 0 0;
+    color: #62665b;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Tablet Responsiveness */
+
+@media (max-width: 900px) {
+    .wg-growth-section {
+        padding: 22px;
+    }
+
+    .wg-growth-summary-card {
+        padding: 18px;
+    }
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 480px) {
+    .wg-growth-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .wg-growth-header h2 {
+        font-size: 21px;
+    }
+
+    .wg-growth-summary {
+        gap: 10px;
+    }
+
+    .wg-growth-summary-card {
+        padding: 13px;
+    }
+
+    .wg-growth-summary-card span {
+        font-size: 12px;
+    }
+
+    .wg-growth-summary-card strong {
+        font-size: 22px;
+    }
+
+    .wg-growth-details {
+        padding: 15px;
+    }
+
+    .wg-growth-detail-row {
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    .wg-growth-detail-row strong {
+        text-align: left;
+    }
+
+    .wg-growth-empty {
+        padding: 30px 12px;
+    }
+}
+
+/* Small Mobile Devices */
+
+@media (max-width: 360px) {
+    .wg-growth-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-growth-dot,
+    .wg-growth-donate-btn {
+        transition: none;
+    }
+}

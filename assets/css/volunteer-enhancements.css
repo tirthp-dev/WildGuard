@@ -1,0 +1,445 @@
+
+/* WildGuard Volunteer and Participation System */
+
+.wg-volunteer-page {
+    color: #29291f;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.wg-v-shell,
+.wg-v-shell *,
+.wg-v-dialog,
+.wg-v-dialog *,
+.wg-participation-section,
+.wg-participation-section * {
+    box-sizing: border-box;
+}
+
+.wg-v-shell {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.wg-v-shell [hidden],
+.wg-participation-section[hidden] {
+    display: none !important;
+}
+
+.wg-v-navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.wg-v-navigation a,
+.wg-v-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 17px;
+    background: #526b42;
+    color: #ffffff;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    text-decoration: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wg-v-button:hover,
+.wg-v-navigation a:hover {
+    background: #344b2e;
+}
+
+.wg-v-header {
+    padding: 35px 24px;
+    margin-bottom: 20px;
+    background: #29291f;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 14px;
+}
+
+.wg-v-header h1 {
+    color: #f3f1c4;
+    margin: 10px 0;
+    font-size: clamp(25px, 4vw, 36px);
+}
+
+.wg-v-header p {
+    color: #e5eddd;
+    line-height: 1.6;
+}
+
+.wg-v-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.wg-v-shell .wg-v-form {
+    max-width: none;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.wg-v-panel,
+.wg-participation-section {
+    padding: 25px;
+    margin-bottom: 20px;
+    background: #fbf8f2;
+    border: 1px solid #d6d9ce;
+    border-radius: 14px;
+    min-width: 0;
+}
+
+.wg-v-panel h2,
+.wg-participation-section h2,
+.wg-v-dialog h2 {
+    margin: 0 0 16px;
+    color: #344b2e;
+    font-family: inherit;
+    font-size: 24px;
+    text-align: left;
+}
+
+.wg-v-panel p,
+.wg-participation-section p {
+    line-height: 1.6;
+}
+
+.wg-v-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.wg-v-panel label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #344b2e;
+    min-width: 0;
+}
+
+.wg-v-panel input:not([type="checkbox"]),
+.wg-v-panel select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 11px;
+    background: #ffffff;
+    color: #29291f;
+    border: 1px solid #d6d9ce;
+    border-radius: 7px;
+    font: inherit;
+}
+
+.wg-v-panel input[readonly] {
+    background: #eeece6;
+}
+
+.wg-v-panel fieldset {
+    padding: 0;
+    margin: 20px 0;
+    border: 0;
+    min-width: 0;
+}
+
+.wg-v-panel legend {
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #344b2e;
+}
+
+.wg-v-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.wg-v-panel .wg-v-choice {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #d6d9ce;
+    border-radius: 7px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.wg-v-choice input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #526b42;
+}
+
+.wg-v-choice:has(input:checked) {
+    background: #e5eddd;
+    border-color: #829574;
+}
+
+.wg-v-choice:has(input:disabled) {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.wg-v-error {
+    display: block;
+    color: #983b3b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.wg-v-error:empty {
+    display: none;
+}
+
+.wg-v-muted {
+    color: #62665b !important;
+    font-size: 13px;
+}
+
+.wg-v-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.wg-v-secondary {
+    background: #ffffff;
+    color: #344b2e;
+    border-color: #d6d9ce;
+}
+
+.wg-v-secondary:hover {
+    background: #e5eddd;
+}
+
+.wg-v-danger {
+    background: #ffffff;
+    color: #983b3b;
+    border-color: #d7aaaa;
+}
+
+.wg-v-danger:hover {
+    background: #f5e5e5;
+}
+
+.wg-v-message {
+    padding: 15px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+}
+
+.wg-v-message.success {
+    background: #e5eddd;
+    color: #344b2e;
+}
+
+.wg-v-message.error {
+    background: #f5e5e5;
+    color: #983b3b;
+}
+
+.wg-v-dialog {
+    width: min(650px, calc(100% - 30px));
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 25px;
+    background: #fbf8f2;
+    border: 1px solid #d6d9ce;
+    border-radius: 14px;
+}
+
+.wg-v-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.wg-v-review-row {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #d6d9ce;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.wg-v-stats {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.wg-v-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #d6d9ce;
+    border-radius: 9px;
+}
+
+.wg-v-stat span {
+    font-size: 13px;
+    color: #62665b;
+}
+
+.wg-v-stat strong {
+    color: #344b2e;
+    font-size: 27px;
+}
+
+.wg-v-history {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.wg-v-history-card {
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #d6d9ce;
+    border-radius: 10px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.wg-v-history-card h3 {
+    margin: 12px 0;
+    color: #344b2e;
+    font-size: 18px;
+}
+
+.wg-v-history-card p {
+    color: #62665b;
+    font-size: 13px;
+}
+
+.wg-v-id {
+    padding: 9px;
+    background: #eeece6;
+    border-radius: 5px;
+    font-family: monospace;
+}
+
+.wg-v-status {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #eeece6;
+    color: #344b2e;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.wg-v-status.submitted,
+.wg-v-status.confirmed,
+.wg-v-status.demo-approved {
+    background: #e5eddd;
+}
+
+.wg-v-status.under-review {
+    background: #fff0c7;
+    color: #805a12;
+}
+
+.wg-v-status.withdrawn,
+.wg-v-status.cancelled {
+    background: #f5e5e5;
+    color: #983b3b;
+}
+
+.wg-v-tracking {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 15px 0;
+}
+
+.wg-v-tracking span {
+    flex: 1;
+    padding: 8px;
+    background: #eeece6;
+    border-radius: 5px;
+    color: #62665b;
+    text-align: center;
+    font-size: 11px;
+}
+
+.wg-v-tracking .reached {
+    background: #526b42;
+    color: #ffffff;
+}
+
+.wg-v-empty {
+    grid-column: 1 / -1;
+    padding: 25px;
+    border: 1px dashed #d6d9ce;
+    border-radius: 8px;
+    text-align: center;
+    background: #ffffff;
+    color: #62665b;
+}
+
+.wg-participation-section {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: 100%;
+}
+
+.wg-v-shell :focus-visible,
+.wg-v-dialog :focus-visible,
+.wg-participation-section :focus-visible {
+    outline: 2px solid #829574;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .wg-v-panel,
+    .wg-participation-section,
+    .wg-v-dialog {
+        padding: 16px;
+    }
+
+    .wg-v-grid,
+    .wg-v-options,
+    .wg-v-review-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wg-v-actions {
+        flex-direction: column;
+    }
+
+    .wg-v-actions .wg-v-button {
+        width: 100%;
+    }
+
+    .wg-v-panel h2,
+    .wg-participation-section h2 {
+        font-size: 21px;
+    }
+}

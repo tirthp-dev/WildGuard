@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WildGuard | Donation</title>
+
+    <meta name="description"
+          content="Explore wildlife conservation through WildGuard's educational donation demonstration.">
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="favicon.svg">
+
+    <!-- Original Stylesheets -->
+
+    <link rel="stylesheet"
+          href="assets/css/mocroproject_donation.css">
+
+    <link rel="stylesheet"
+          href="assets/css/shared-navigation.css">
+
+    <!-- Donation Enhancements -->
+
+    <link rel="stylesheet"
+          href="assets/css/donation-enhancements.css">
+
+    <link rel="stylesheet" href="assets/css/donation-payment.css">
+
+    <link rel="stylesheet" href="assets/css/donation-history.css">
+
+</head>
+
+
+<body class="wg-donation-page">
+
+    <!-- Back to Home -->
+
+    <a href="index.html" class="wg-back-home">
+        &larr; Back to Home
+    </a>
+
+
+    <!-- Main Donation Container -->
+
+    <main class="class wg-donation-container">
+
+        <h1><b>WildGuard</b></h1>
+
+        <h2 class="wg-donation-heading">
+            Donate Now - Give Wildlife A Better Tomorrow
+        </h2>
+
+
+        <!-- Demo Disclaimer -->
+
+        <p class="wg-donation-disclaimer">
+
+            Educational demonstration only.
+            Please use fictional personal information.
+            No real payments will be processed.
+
+        </p>
+
+
+        <!-- Donation Form -->
+
+        <form id="donationForm" novalidate>
+
+            <div class="wg-donation-layout">
+
+
+                <!-- LEFT SIDE: Donation Details -->
+
+                <div class="wg-donation-details">
+
+
+                    <!-- Personal Information -->
+
+                    <section class="wg-donation-section">
+
+                        <h2>Personal Information</h2>
+
+                        <p id="donorAccountNotice"
+                            class="wg-donor-account-notice">
+
+                            Donating as: Guest
+
+                        </p>
+
+
+                        <div class="wg-donation-field">
+
+                            <label for="donorName">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="donorName"
+                                maxlength="80"
+                                autocomplete="off"
+                                aria-describedby="donorNameError"
+                                placeholder="Enter a demo name"
+                                required>
+
+                            <small id="donorNameError"
+                                class="wg-donation-field-error">
+                            </small>
+
+                        </div>
+
+
+                        <div class="wg-donation-field">
+
+                            <label for="donorMobile">
+                                Mobile Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="donorMobile"
+                                inputmode="numeric"
+                                maxlength="10"
+                                autocomplete="off"
+                                aria-describedby="donorMobileError"
+                                placeholder="Enter a sample number"
+                                required>
+
+                            <small id="donorMobileError"
+                                class="wg-donation-field-error">
+                            </small>
+
+                        </div>
+
+
+                        <div class="wg-donation-field">
+
+                            <label for="donorEmail">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="donorEmail"
+                                maxlength="120"
+                                autocomplete="off"
+                                aria-describedby="donorEmailError"
+                                placeholder="demo@example.com"
+                                required>
+
+                            <small id="donorEmailError"
+                                class="wg-donation-field-error">
+                            </small>
+
+                        </div>
+
+                    </section>
+
+
+<!-- Donation Category Selection -->
+
+<section class="wg-donation-section">
+
+    <h2>Choose Your Donation Cause</h2>
+
+    <p class="wg-donation-description">
+
+        Select the wildlife conservation cause
+        you would like to support in this demonstration.
+
+    </p>
+
+    <div id="donationCategories"
+         class="wg-category-grid"
+         role="group"
+         aria-label="Donation causes"
+         aria-describedby="categoryError">
+
+        <!-- Category cards generated by JavaScript -->
+
+    </div>
+
+    <p id="categoryError"
+       class="wg-donation-error"
+       role="status"></p>
+
+</section>
+
+
+                    <!-- Donation Amount -->
+
+                    <section class="wg-donation-section">
+
+                        <h2>Donation Amount</h2>
+
+                        <p class="wg-donation-description">
+                            Choose an amount you would like
+                            to contribute in this demonstration.
+                        </p>
+
+
+                        <!-- Preset Amount Buttons -->
+
+                        <div class="wg-amount-grid"
+                             role="group"
+                             aria-label="Donation amount options">
+
+                            <button type="button"
+                                    class="wg-amount-btn"
+                                    data-amount="100"
+                                    aria-pressed="false">
+
+                                ₹100
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="wg-amount-btn"
+                                    data-amount="500"
+                                    aria-pressed="false">
+
+                                ₹500
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="wg-amount-btn"
+                                    data-amount="1000"
+                                    aria-pressed="false">
+
+                                ₹1,000
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="wg-amount-btn"
+                                    data-amount="2000"
+                                    aria-pressed="false">
+
+                                ₹2,000
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="wg-amount-btn"
+                                    data-amount="5000"
+                                    aria-pressed="false">
+
+                                ₹5,000
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="wg-amount-btn"
+                                    data-amount="custom"
+                                    aria-pressed="false">
+
+                                Custom
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- Custom Amount -->
+
+                        <div id="customAmountContainer"
+                             class="wg-donation-field"
+                             hidden>
+
+                            <label for="customAmount">
+                                Enter Custom Amount (₹)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="customAmount"
+                                min="100"
+                                max="100000000"
+                                step="1"
+                                inputmode="numeric"
+                                aria-describedby="amountError"
+                                placeholder="Minimum ₹100">
+
+                        </div>
+
+
+                        <!-- Amount Validation Message -->
+
+                        <p id="amountError"
+                           class="wg-donation-error"
+                           role="status"></p>
+
+                    </section>
+
+
+                    <!-- Payment Method -->
+
+                    <fieldset class="wg-donation-section
+                                     wg-payment-section">
+
+                        <legend>Mode of Payment</legend>
+
+                        <p class="wg-donation-description">
+                            Select a simulated payment method.
+                        </p>
+
+
+                        <label class="wg-payment-option">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="cash">
+
+                            <span>Cash</span>
+
+                        </label>
+
+
+                        <label class="wg-payment-option">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="debit">
+
+                            <span>Debit Card</span>
+
+                        </label>
+
+
+                        <label class="wg-payment-option">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="credit">
+
+                            <span>Credit Card</span>
+
+                        </label>
+
+
+                        <label class="wg-payment-option">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="mobilewallets">
+
+                            <span>
+                                Mobile Wallets
+                                (e.g., Apple Pay, Google Pay)
+                            </span>
+
+                        </label>
+
+
+                        <label class="wg-payment-option">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="banktransfer">
+
+                            <span>Bank Transfers / NEFT</span>
+
+                        </label>
+
+
+                        <label class="wg-payment-option">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="checks">
+
+                            <span>Cheque</span>
+
+                        </label>
+
+
+                        <label class="wg-payment-option">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="upi">
+
+                            <span>UPI / Instant Payment Apps</span>
+
+                        </label>
+
+                            <p id="paymentError"
+                            class="wg-donation-error"
+                            role="status"></p>
+
+                    </fieldset>
+
+                </div>
+
+
+                <!-- RIGHT SIDE: Live Donation Summary -->
+
+                <aside class="wg-donation-summary"
+                       aria-labelledby="summaryTitle">
+
+                    <div class="wg-summary-icon"
+                         aria-hidden="true">
+
+                        🤝
+
+                    </div>
+
+                    <h2 id="summaryTitle">
+                        Donation Summary
+                    </h2>
+
+                    <p class="wg-summary-description">
+                        Review your demonstration contribution.
+                    </p>
+
+
+                    <div class="wg-summary-row">
+
+                        <span>Donor Name</span>
+
+                        <strong id="summaryName">
+                            Guest Donor
+                        </strong>
+
+                    </div>
+
+                    <div class="wg-summary-row">
+
+                    <span>Donation Cause</span>
+
+                    <strong id="summaryCategory">
+                        Not selected
+                    </strong>
+
+                </div>
+
+
+                    <div class="wg-summary-row">
+
+                        <span>Donation Amount</span>
+
+                        <strong id="summaryAmount">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="wg-summary-row">
+
+                        <span>Payment Method</span>
+
+                        <strong id="summaryPayment">
+                            Not selected
+                        </strong>
+
+                    </div>
+
+
+                    <div class="wg-summary-row">
+
+                        <span>Currency</span>
+
+                        <strong>INR (₹)</strong>
+
+                    </div>
+
+
+                    <!-- Total Contribution -->
+
+                    <div class="wg-donation-total">
+
+                        <span>Total Contribution</span>
+
+                        <strong id="summaryTotal"
+                                aria-live="polite">
+
+                            ₹0
+
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Demo Payment Button -->
+
+                    <button type="button"
+                            id="proceedDonation"
+                            class="wg-donation-submit"
+                            disabled>
+
+                        Proceed to Demo Payment
+
+                    </button>
+
+
+                    <p id="donationMessage"
+                       class="wg-donation-message"
+                       role="status"></p>
+
+
+                    <p class="wg-summary-notice">
+
+                        🔒 No banking details are collected.
+                        No actual money will be transferred.
+
+                    </p>
+
+                </aside>
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+<!-- ======================================
+     WildGuard Donation History
+     Phase 2.3.6B
+======================================= -->
+
+<section
+    id="wgDonationHistory"
+    class="wg-history-section"
+    aria-labelledby="wgHistoryTitle"
+>
+
+    <!-- History Header -->
+
+    <div class="wg-history-header">
+
+        <h2 id="wgHistoryTitle">
+            My Donation History
+        </h2>
+
+        <p>
+            View your previous wildlife conservation
+            contributions.
+        </p>
+
+    </div>
+
+
+    <!-- Current Donor -->
+
+    <p
+        id="wgHistoryOwner"
+        class="wg-history-owner"
+    >
+        Viewing donation history: Guest
+    </p>
+
+
+    <!-- Donation Statistics -->
+
+    <div class="wg-history-stats">
+
+        <div class="wg-history-stat-card">
+
+            <span>Total Demo Contributions</span>
+
+            <strong id="wgHistoryTotalAmount">
+                ₹0
+            </strong>
+
+        </div>
+
+        <div class="wg-history-stat-card">
+
+            <span>Successful Donations</span>
+
+            <strong id="wgHistoryTotalCount">
+                0
+            </strong>
+
+        </div>
+
+    </div>
+
+
+<!-- ======================================
+     Donation History Search and Filters
+     Phase 2.3.6C
+======================================= -->
+
+<div class="wg-history-controls">
+
+    <h3 class="wg-history-controls-title">
+        Search and Filter Donations
+    </h3>
+
+    <!-- Search Input -->
+
+    <div class="wg-history-control wg-history-search-control">
+
+        <label for="wgHistorySearch">
+            Search Donations
+        </label>
+
+        <input
+            type="search"
+            id="wgHistorySearch"
+            placeholder="Search transaction ID, donor name or cause..."
+            autocomplete="off"
+        >
+
+    </div>
+
+    <!-- Filter Controls -->
+
+    <div class="wg-history-filter-grid">
+
+        <!-- Donation Category -->
+
+        <div class="wg-history-control">
+
+            <label for="wgHistoryCategoryFilter">
+                Donation Cause
+            </label>
+
+            <select id="wgHistoryCategoryFilter">
+
+                <option value="all">
+                    All Causes
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- Payment Method -->
+
+        <div class="wg-history-control">
+
+            <label for="wgHistoryPaymentFilter">
+                Payment Method
+            </label>
+
+            <select id="wgHistoryPaymentFilter">
+
+                <option value="all">
+                    All Methods
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- Sorting -->
+
+        <div class="wg-history-control">
+
+            <label for="wgHistorySort">
+                Sort By
+            </label>
+
+            <select id="wgHistorySort">
+
+                <option value="newest">
+                    Newest First
+                </option>
+
+                <option value="oldest">
+                    Oldest First
+                </option>
+
+                <option value="highest">
+                    Highest Amount
+                </option>
+
+                <option value="lowest">
+                    Lowest Amount
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- Reset Button -->
+
+        <div class="wg-history-control wg-history-reset-control">
+
+            <button
+                type="button"
+                id="wgHistoryResetFilters"
+                class="wg-history-reset-btn"
+            >
+                Reset Filters
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- Transaction Count -->
+
+    <p
+        id="wgHistoryRecordCount"
+        class="wg-history-record-count"
+        role="status"
+    >
+        0 transactions found
+    </p>
+
+
+    <!-- Dynamic Donation Records -->
+
+    <div
+        id="wgHistoryList"
+        class="wg-history-list"
+    ></div>
+
+
+    <!-- Educational Disclaimer -->
+
+    <p class="wg-history-disclaimer">
+
+        All transactions are simulated for
+        educational purposes. No real money
+        has been transferred.
+
+    </p>
+
+</section>
+
+
+    <!-- PDF Receipt Generation Library -->
+
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+
+
+    <!-- Donation JavaScript -->
+
+    <script type="module" src="assets/js/donation.js"></script>
+
+    <script type="module" src="assets/js/modules/donation-history.js"></script>
+
+</body>
+
+
+
+</html>

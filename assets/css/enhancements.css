@@ -1,0 +1,68 @@
+
+/* =====================================
+   WILDGUARD - PHASE 1 ENHANCEMENTS
+   ===================================== */
+
+/* Preserve original video and layout */
+
+.fstp {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.fstp .bgv {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.fstp .bg-video {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Keep existing hero content above video */
+
+.fstp > :not(.bgv) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Better keyboard accessibility */
+
+.bar a:focus-visible,
+.lm:focus-visible {
+    outline: 3px solid #f3f1c4;
+    outline-offset: 4px;
+}
+
+/* Improve button interaction */
+
+.lm {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.lm:hover {
+    transform: translateY(-3px);
+}
+
+.lm:active {
+    transform: translateY(0);
+}
+
+/* Respect accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .lm {
+        transition: none;
+    }
+}

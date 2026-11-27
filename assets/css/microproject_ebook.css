@@ -1,0 +1,320 @@
+
+/* WildGuard — Wildlife Safety Guidelines */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #29291f;
+    background-color: #29291f;
+    background-image:
+        linear-gradient(
+            rgba(20, 28, 16, 0.55),
+            rgba(20, 28, 16, 0.75)
+        ),
+        url("../images/species-forest-bg.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Page Header */
+
+.safety-header {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    padding: 45px 24px;
+    background: #f3f1dc;
+    border-radius: 16px;
+    border-bottom: 5px solid #526b42;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.safety-eyebrow {
+    color: #526b42;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.safety-header h1 {
+    margin: 15px 0;
+    color: #344b2e;
+    font-size: clamp(28px, 5vw, 48px);
+}
+
+.safety-header p:last-child {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #45483f;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Guidelines Grid */
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Individual Guideline Cards */
+
+.card {
+    min-width: 0;
+    position: relative;
+    padding: 30px;
+    background: #f3f1dc;
+    border: 1px solid #d6d9ce;
+    border-left: 5px solid #526b42;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.card h2 {
+    color: #344b2e;
+    font-size: clamp(20px, 2.5vw, 26px);
+    margin: 14px 0 18px;
+    line-height: 1.4;
+}
+
+.card ul {
+    margin: 0;
+    padding-left: 22px;
+}
+
+.card li {
+    color: #45483f;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.card li:last-child {
+    margin-bottom: 0;
+}
+
+.card li::marker {
+    color: #526b42;
+}
+
+/* Guideline Icons */
+
+.card::before {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 58px;
+    height: 58px;
+    background: #e2e8d7;
+    border-radius: 12px;
+    font-size: 28px;
+}
+
+.card:nth-child(1)::before {
+    content: "🔭";
+}
+
+.card:nth-child(2)::before {
+    content: "⚠️";
+}
+
+.card:nth-child(3)::before {
+    content: "📞";
+}
+
+.card:nth-child(4)::before {
+    content: "📚";
+}
+
+.card:nth-child(5)::before {
+    content: "🌿";
+}
+
+/* Final Card */
+
+.card:last-child {
+    grid-column: 1 / -1;
+}
+
+/* Hover Effects */
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+}
+
+/* Back to Home */
+
+.safety-home {
+    text-align: center;
+    margin: 35px auto 10px;
+}
+
+.safety-home a {
+    display: inline-block;
+    padding: 14px 26px;
+    background: #29291f;
+    color: #f3f1c4;
+    border: 1px solid #829574;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.25s ease;
+}
+
+.safety-home a:hover {
+    background: #526b42;
+}
+
+.safety-home a:focus-visible {
+    outline: 3px solid #f3f1c4;
+    outline-offset: 4px;
+}
+
+/* Tablet Responsiveness */
+
+@media (max-width: 900px) {
+    body {
+        padding: 25px 18px;
+        background-attachment: scroll;
+    }
+
+    .container {
+        gap: 18px;
+    }
+
+    .card {
+        padding: 24px;
+    }
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    .safety-header {
+        padding: 28px 16px;
+        margin-bottom: 20px;
+        border-radius: 12px;
+    }
+
+    .safety-eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .safety-header p:last-child {
+        font-size: 14px;
+    }
+
+    .container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 12px;
+    }
+
+    .card h2 {
+        font-size: 21px;
+    }
+
+    .card li {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .card::before {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+    }
+
+    .safety-home {
+        margin-top: 24px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .card,
+    .safety-home a {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+/* Back to Home — Top Left Navigation */
+
+.safety-home {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto 24px;
+    text-align: left;
+}
+
+.safety-home a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    background: #29291f;
+    color: #f3f1c4;
+    border: 1px solid #829574;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.safety-home a:hover {
+    background: #526b42;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+    .safety-home {
+        margin: 0 auto 16px;
+    }
+
+    .safety-home a {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+}

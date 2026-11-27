@@ -1,0 +1,209 @@
+
+/* =========================================
+   WILDGUARD - PHASE 1.4
+   NAVIGATION AND LATEST NEWS
+   ========================================= */
+
+/* Preserve original navbar position in layout */
+
+.wg-nav-placeholder {
+    height: 110px;
+}
+
+/* Sticky navigation */
+
+.bar:has(.wg-nav-links) {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(780px, calc(100% - 32px));
+    box-sizing: border-box;
+    margin: 0;
+
+    background: rgba(41, 41, 31, 0.85);
+    backdrop-filter: blur(12px);
+    border-radius: 50px;
+}
+
+.wg-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+}
+
+.wg-nav-links a {
+    white-space: nowrap;
+    color: #f3f1c4;
+    text-decoration: none;
+}
+
+/* Hamburger hidden on desktop */
+
+.wg-menu-toggle {
+    display: none;
+    color: #f3f1c4;
+    background: transparent;
+    border: 0;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* Latest News carousel */
+
+.wg-news-carousel {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 12px 16px 20px;
+    margin: 0 auto;
+    max-width: 1400px;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+}
+
+.wg-news-card {
+    flex: 0 0 min(620px, 82vw);
+    min-width: 0;
+    scroll-snap-align: start;
+
+    display: block;
+    border-top: 3px solid #29291f;
+    padding-top: 15px;
+    text-decoration: none;
+    color: #29291f;
+    box-sizing: border-box;
+}
+
+.wg-news-card h4 {
+    margin: 0 0 18px;
+    font-size: 15px;
+}
+
+.wg-news-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.wg-news-content img {
+    width: 260px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.wg-news-content p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.wg-news-controls {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 20px auto 65px;
+}
+
+.wg-news-controls button {
+    background: #29291f;
+    color: #f3f1c4;
+    border: 0;
+    border-radius: 30px;
+    padding: 12px 22px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s ease;
+}
+
+.wg-news-controls button:hover {
+    background: #526a40;
+}
+
+/* Mobile navigation and news */
+
+@media (max-width: 768px) {
+    .wg-nav-placeholder {
+        height: 85px;
+    }
+
+    .bar:has(.wg-nav-links) {
+        top: 10px;
+        width: calc(100% - 24px);
+        padding: 12px 20px;
+        justify-content: flex-end;
+        border-radius: 22px;
+    }
+
+    .wg-menu-toggle {
+        display: block;
+    }
+
+    .wg-nav-links {
+        display: none;
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 0;
+        right: 0;
+        width: 100%;
+        box-sizing: border-box;
+
+        background: rgba(41, 41, 31, 0.97);
+        border-radius: 18px;
+        padding: 18px;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .bar.wg-menu-open .wg-nav-links {
+        display: flex;
+    }
+
+    .wg-nav-links a {
+        font-size: 16px;
+        padding: 8px;
+        text-align: center;
+    }
+
+    .wg-news-card {
+        flex-basis: 85vw;
+    }
+
+    .wg-news-content {
+        flex-direction: column;
+    }
+
+    .wg-news-content img {
+        width: 100%;
+        height: 190px;
+    }
+
+    .wg-news-content p {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-news-carousel {
+        scroll-behavior: auto;
+    }
+
+    .wg-news-controls button {
+        transition: none;
+    }
+}

@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WildGuard | Member Dashboard</title>
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="favicon.svg">
+
+    <link rel="stylesheet" href="assets/css/microproject_dashboard.css">
+    <link rel="stylesheet" href="assets/css/donation-history.css">
+    <link rel="stylesheet" href="assets/css/dashboard-donations.css">
+    <link rel="stylesheet" href="assets/css/donation-growth.css">
+    <link rel="stylesheet" href="assets/css/donation-category-chart.css">
+    <link rel="stylesheet" href="assets/css/donation-monthly-chart.css">
+    <link rel="stylesheet" href="assets/css/donation-milestones.css">
+    <link rel="stylesheet" href="assets/css/dashboard-navigation.css">
+    <link rel="stylesheet" href="assets/css/dashboard-learning.css">
+    <link rel="stylesheet" href="assets/css/dashboard-achievements.css">
+    <link rel="stylesheet" href="assets/css/volunteer-enhancements.css">
+
+
+</head>
+
+<body>
+
+    <header class="dashboard-navbar">
+
+        <a href="index.html" class="brand">
+            WILDGUARD
+        </a>
+
+        <nav aria-label="Dashboard navigation">
+
+            <a href="index.html">
+                Home
+            </a>
+
+            <button type="button" id="logoutBtn">
+                Logout
+            </button>
+
+        </nav>
+
+    </header>
+
+    <main id="dashboardContent"
+          class="dashboard-container"
+          hidden>
+
+        <section class="welcome-section">
+
+            <p class="section-label">
+                MEMBER DASHBOARD
+            </p>
+
+            <h1 id="welcomeName">
+                Welcome to WildGuard!
+            </h1>
+
+            <p>
+                Together, we can protect wildlife.
+            </p>
+
+        </section>
+
+
+        <!-- Profile Card -->
+
+        <section class="profile-card">
+
+            <div class="profile-header">
+
+                <div id="profileAvatar"
+                     class="profile-avatar"
+                     aria-hidden="true">
+                    WG
+                </div>
+
+                <div class="profile-info">
+
+                    <h2 id="profileName">
+                        Member
+                    </h2>
+
+                    <p id="profileEmail"></p>
+
+                    <span class="member-badge">
+                        WildGuard Member
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="profile-details">
+
+                <div class="detail-row">
+
+                    <span>Account Status</span>
+
+                    <strong class="active-status">
+                        Active demo session
+                    </strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Member Since</span>
+
+                    <strong id="memberSince"></strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Last Login</span>
+
+                    <strong id="lastLogin"></strong>
+
+                </div>
+
+                <div class="detail-row">
+
+                    <span>Member ID</span>
+
+                    <strong id="memberId"></strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Quick Access -->
+
+
+<!-- Personalized Wildlife Learning Dashboard -->
+
+<section class="wg-learning-section"
+         aria-labelledby="learningDashboardTitle">
+
+    <div class="wg-learning-heading">
+
+        <h2 id="learningDashboardTitle">
+            Your Wildlife Learning Journey
+        </h2>
+
+        <p>
+            Track your knowledge, monitor your progress
+            and improve your wildlife conservation skills.
+        </p>
+
+    </div>
+
+
+    <!-- Statistics Cards -->
+
+    <div class="wg-learning-stats">
+
+        <article class="wg-learning-stat">
+
+            <span class="wg-stat-icon"
+                  aria-hidden="true">📋</span>
+
+            <strong id="dashboardTotalAttempts">
+                0
+            </strong>
+
+            <span class="wg-learning-stat-label">
+                Total Quiz Attempts
+            </span>
+
+        </article>
+
+
+        <article class="wg-learning-stat">
+
+            <span class="wg-stat-icon"
+                  aria-hidden="true">🏆</span>
+
+            <strong id="dashboardPersonalBest">
+                —
+            </strong>
+
+            <span class="wg-learning-stat-label">
+                Personal Best
+            </span>
+
+        </article>
+
+
+        <article class="wg-learning-stat">
+
+            <span class="wg-stat-icon"
+                  aria-hidden="true">📈</span>
+
+            <strong id="dashboardAverageScore">
+                —
+            </strong>
+
+            <span class="wg-learning-stat-label">
+                Average Score
+            </span>
+
+        </article>
+
+
+        <article class="wg-learning-stat">
+
+            <span class="wg-stat-icon"
+                  aria-hidden="true">✅</span>
+
+            <strong id="dashboardCorrectAnswers">
+                0
+            </strong>
+
+            <span class="wg-learning-stat-label">
+                Correct Answers
+            </span>
+
+        </article>
+
+
+        <article class="wg-learning-stat">
+
+            <span class="wg-stat-icon"
+                  aria-hidden="true">🎯</span>
+
+            <strong id="dashboardAverageAccuracy">
+                —
+            </strong>
+
+            <span class="wg-learning-stat-label">
+                Average Accuracy
+            </span>
+
+        </article>
+
+
+        <article class="wg-learning-stat">
+
+            <span class="wg-stat-icon"
+                  aria-hidden="true">⏱️</span>
+
+            <strong id="dashboardLearningTime">
+                0s
+            </strong>
+
+            <span class="wg-learning-stat-label">
+                Total Learning Time
+            </span>
+
+        </article>
+
+    </div>
+
+
+    <!-- Performance Graph -->
+
+    <section class="wg-learning-panel">
+
+        <h3 class="wg-panel-title">
+            Quiz Performance Graph
+        </h3>
+
+        <p class="wg-panel-description">
+            Visualize your wildlife quiz performance
+            across completed attempts.
+        </p>
+
+
+        <div class="wg-chart-controls">
+
+            <div class="wg-chart-control-group">
+
+                <label for="performanceMetric">
+                    Performance Metric
+                </label>
+
+                <select id="performanceMetric">
+
+                    <option value="percentage">
+                        Quiz Score
+                    </option>
+
+                    <option value="accuracy">
+                        Accuracy
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="wg-chart-control-group">
+
+                <label for="performanceRange">
+                    Number of Attempts
+                </label>
+
+                <select id="performanceRange">
+
+                    <option value="5">
+                        Last 5 Attempts
+                    </option>
+
+                    <option value="10" selected>
+                        Last 10 Attempts
+                    </option>
+
+                    <option value="all">
+                        All Attempts
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <div id="performanceChart"
+             aria-live="polite">
+
+        </div>
+
+    </section>
+
+
+    <!-- Recent Quiz Attempts -->
+
+    <section class="wg-learning-panel">
+
+        <h3 class="wg-panel-title">
+            Recent Quiz Attempts
+        </h3>
+
+        <p class="wg-panel-description">
+            Review your five most recent wildlife quizzes.
+        </p>
+
+        <div id="dashboardRecentAttempts">
+
+        </div>
+
+        <div class="wg-learning-action">
+
+            <a href="microproject_quiz.html"
+               class="wg-learning-button">
+
+                Start Wildlife Quiz &rarr;
+
+            </a>
+
+        </div>
+
+    </section>
+
+</section>
+
+<!-- End Personalized Learning Dashboard -->
+
+
+<!-- Achievement Dashboard -->
+
+<section class="wg-achievements-section"
+         aria-labelledby="achievementTitle">
+
+    <div class="wg-learning-heading">
+
+        <h2 id="achievementTitle">
+            Your Achievements
+        </h2>
+
+        <p>
+            Unlock rewards as you expand your wildlife
+            knowledge and complete new challenges.
+        </p>
+
+    </div>
+
+    <div id="dashboardAchievements">
+
+    </div>
+
+</section>
+
+
+<!-- Difficulty-wise Performance Analysis -->
+
+<section class="wg-analysis-section"
+         aria-labelledby="difficultyAnalysisTitle">
+
+    <div class="wg-learning-heading">
+
+        <h2 id="difficultyAnalysisTitle">
+            Difficulty-wise Performance
+        </h2>
+
+        <p>
+            Discover your strengths, identify areas
+            for improvement and challenge yourself.
+        </p>
+
+    </div>
+
+    <div id="dashboardDifficultyAnalysis">
+
+    </div>
+
+</section>
+
+<!-- End Achievement and Analysis Dashboard -->
+
+
+        <section class="quick-access">
+
+            <h2>Explore WildGuard</h2>
+
+            <div class="quick-grid">
+
+                <a href="microproject_quiz.html"
+                   class="quick-card">
+
+                    <span class="quick-icon">🧠</span>
+
+                    <h3>Wildlife Quiz</h3>
+
+                    <p>Test your wildlife knowledge.</p>
+
+                    <span class="explore-link">
+                        Explore &rarr;
+                    </span>
+
+                </a>
+
+                <a href="microproject_conservation.html"
+                   class="quick-card">
+
+                    <span class="quick-icon">🌿</span>
+
+                    <h3>Conservation</h3>
+
+                    <p>Learn how to protect nature.</p>
+
+                    <span class="explore-link">
+                        Explore &rarr;
+                    </span>
+
+                </a>
+
+                <a href="microproject_urgent.html"
+                   class="quick-card">
+
+                    <span class="quick-icon">🐾</span>
+
+                    <h3>Endangered Species</h3>
+
+                    <p>Discover threatened wildlife.</p>
+
+                    <span class="explore-link">
+                        Explore &rarr;
+                    </span>
+
+                </a>
+
+                <a href="microproject_register.html"
+                   class="quick-card">
+
+                    <span class="quick-icon">🤝</span>
+
+                    <h3>Volunteer</h3>
+
+                    <p>Explore conservation opportunities.</p>
+
+                    <span class="explore-link">
+                        Explore &rarr;
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <p class="demo-notice">
+
+            Educational demonstration only.
+            Profiles and sessions are stored locally
+            in this browser. This is not secure
+            account authentication.
+
+        </p>
+
+        <p id="dashboardMessage"
+           class="dashboard-message"
+           role="status"></p>
+
+    </main>
+
+    <footer>
+
+        WildGuard &bull; Wildlife Conservation &amp; Awareness
+
+    </footer>
+
+
+<!-- ======================================
+     Dashboard Donation History
+     Phase 2.3.6D.3
+======================================= -->
+
+<section
+    id="wgDonationHistory"
+    class="wg-history-section wg-dashboard-history"
+    aria-labelledby="wgHistoryTitle"
+    data-member-only="true"
+    hidden
+>
+    <!-- History Header -->
+    <div class="wg-history-header">
+        <h2 id="wgHistoryTitle">
+            My Donation History
+        </h2>
+        <p>
+            View and manage your previous wildlife
+            conservation contributions.
+        </p>
+    </div>
+
+    <!-- Current Donation Owner -->
+    <p
+        id="wgHistoryOwner"
+        class="wg-history-owner"
+    ></p>
+
+    <!-- Shared History Statistics -->
+    <div class="wg-history-stats" hidden>
+        <div class="wg-history-stat-card">
+            <span>Total Demo Contributions</span>
+            <strong id="wgHistoryTotalAmount">₹0</strong>
+        </div>
+
+        <div class="wg-history-stat-card">
+            <span>Successful Donations</span>
+            <strong id="wgHistoryTotalCount">0</strong>
+        </div>
+    </div>
+
+    <!-- Search and Filter Controls -->
+    <div class="wg-history-controls">
+        <h3 class="wg-history-controls-title">
+            Search and Filter Donations
+        </h3>
+
+        <!-- Search Input -->
+        <div class="wg-history-control wg-history-search-control">
+            <label for="wgHistorySearch">
+                Search Donations
+            </label>
+
+            <input
+                type="search"
+                id="wgHistorySearch"
+                placeholder="Search transaction ID, donor name or cause..."
+                autocomplete="off"
+            >
+        </div>
+
+        <!-- Filter Grid -->
+        <div class="wg-history-filter-grid">
+
+            <!-- Donation Cause -->
+            <div class="wg-history-control">
+                <label for="wgHistoryCategoryFilter">
+                    Donation Cause
+                </label>
+
+                <select id="wgHistoryCategoryFilter">
+                    <option value="all">
+                        All Causes
+                    </option>
+                </select>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="wg-history-control">
+                <label for="wgHistoryPaymentFilter">
+                    Payment Method
+                </label>
+
+                <select id="wgHistoryPaymentFilter">
+                    <option value="all">
+                        All Methods
+                    </option>
+                </select>
+            </div>
+
+            <!-- Sorting -->
+            <div class="wg-history-control">
+                <label for="wgHistorySort">
+                    Sort By
+                </label>
+
+                <select id="wgHistorySort">
+                    <option value="newest">
+                        Newest First
+                    </option>
+
+                    <option value="oldest">
+                        Oldest First
+                    </option>
+
+                    <option value="highest">
+                        Highest Amount
+                    </option>
+
+                    <option value="lowest">
+                        Lowest Amount
+                    </option>
+                </select>
+            </div>
+
+            <!-- Reset Filters -->
+            <div class="wg-history-control wg-history-reset-control">
+                <button
+                    type="button"
+                    id="wgHistoryResetFilters"
+                    class="wg-history-reset-btn"
+                >
+                    Reset Filters
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Transaction Count -->
+    <p
+        id="wgHistoryRecordCount"
+        class="wg-history-record-count"
+        role="status"
+    >
+        0 transactions found
+    </p>
+
+    <!-- Dynamic Donation Records -->
+    <div
+        id="wgHistoryList"
+        class="wg-history-list"
+    ></div>
+
+    <!-- Educational Disclaimer -->
+    <p class="wg-history-disclaimer">
+        All transactions are simulated for educational
+        purposes. No real money has been transferred.
+    </p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+
+    <script type="module" src="assets/js/dashboard.js"></script>
+    <script type="module" src="assets/js/modules/dashboard-donations.js"></script>
+    <script type="module" src="assets/js/modules/donation-history.js"></script>
+    <script type="module" src="assets/js/modules/donation-growth.js"></script>
+    <script type="module" src="assets/js/modules/donation-category-chart.js"></script>
+    <script type="module" src="assets/js/modules/donation-monthly-chart.js"></script>
+    <script type="module" src="assets/js/modules/donation-milestones.js"></script>
+    <script type="module" src="assets/js/modules/dashboard-participation.js"></script>
+    <script type="module" src="assets/js/modules/dashboard-navigation.js"></script>
+
+</body>
+
+</html>

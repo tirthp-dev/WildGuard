@@ -1,0 +1,33 @@
+
+        body {
+font-family: "Segoe UI", Arial, sans-serif;
+background-color: black;
+margin: 0;
+padding: 20px;
+}
+        h1 {
+text-align: center;
+color: #000000;
+margin-bottom: 30px;
+font-size: 32px;
+}
+h2 {
+color: #000000;
+margin-top: 0;
+font-size: 22px;
+}
+.class
+ {
+background: rgba(222, 221, 216);
+padding: 20px;
+margin-bottom: 22px;
+border-radius: 10px;
+box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+transition: 0.3s ease-in-out;
+}
+input{
+    padding: 5px 20px;
+    background-color: bisque;
+    color: black;
+}
+    

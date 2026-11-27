@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Volunteer With WildGuard</title>
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/microproject_register.css">
+    <link rel="stylesheet" href="assets/css/volunteer-enhancements.css">
+</head>
+<body class="wg-volunteer-page">
+
+    <main class="wg-v-shell">
+
+        <nav class="wg-v-navigation">
+            <a href="index.html">← Back to Home</a>
+            <a href="microproject_dashboard.html"
+               id="wgVolunteerDashboardLink" hidden>
+                My Dashboard →
+            </a>
+        </nav>
+
+        <header class="wg-v-header">
+            <p class="wg-v-eyebrow">WILDGUARD VOLUNTEER PROGRAM</p>
+            <h1>Become a Wildlife Volunteer</h1>
+            <p>
+                Contribute your time, knowledge and skills
+                towards wildlife conservation.
+            </p>
+        </header>
+
+        <section class="wg-v-panel">
+            <h2>Educational Demonstration</h2>
+            <p>
+                All applications, document checks and approval
+                statuses are simulated. No real employment or
+                volunteering opportunity is being offered.
+                Do not provide sensitive personal information.
+            </p>
+        </section>
+
+        <section id="wgVolunteerGuest"
+                 class="wg-v-panel" hidden>
+            <h2>Member Login Required</h2>
+            <p>
+                Log in to your WildGuard demo account
+                to submit and track applications.
+            </p>
+            <a class="wg-v-button"
+               href="microproject_login.html">
+                Member Login
+            </a>
+        </section>
+
+        <form id="wgVolunteerForm"
+              class="wg-v-form"
+              autocomplete="off"
+              novalidate
+              hidden>
+
+            <section class="wg-v-panel">
+                <h2>1. Member Information</h2>
+
+                <div class="wg-v-grid">
+                    <label>
+                        Member Name
+                        <input id="wgVolunteerName"
+                               type="text" readonly>
+                    </label>
+
+                    <label>
+                        Email Address
+                        <input id="wgVolunteerEmail"
+                               type="email" readonly>
+                    </label>
+                </div>
+
+                <p class="wg-v-muted">
+                    Automatically retrieved from your member account.
+                </p>
+            </section>
+
+            <section class="wg-v-panel">
+                <h2>2. Volunteering Preferences</h2>
+
+                <fieldset>
+                    <legend>Select Positions (Maximum 2)</legend>
+
+                    <div id="wgVolunteerRoles"
+                         class="wg-v-options"></div>
+
+                    <p id="wgVolunteerRoleCount"
+                       role="status">0 of 2 selected</p>
+
+                    <small data-error="roles"
+                           class="wg-v-error"></small>
+                </fieldset>
+
+                <div class="wg-v-grid">
+                    <label>
+                        Preferred Work Type
+                        <select id="wgVolunteerWorkType">
+                            <option value="">Select Work Type</option>
+                        </select>
+                        <small data-error="workType"
+                               class="wg-v-error"></small>
+                    </label>
+
+                    <label>
+                        Preferred Duration
+                        <select id="wgVolunteerDuration">
+                            <option value="">Select Duration</option>
+                        </select>
+                        <small data-error="duration"
+                               class="wg-v-error"></small>
+                    </label>
+                </div>
+            </section>
+
+            <section class="wg-v-panel">
+                <h2>3. Experience & Skills</h2>
+
+                <label>
+                    Have you worked with animals before?
+                    <select id="wgVolunteerExperience">
+                        <option value="">Select Experience</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                    </select>
+                    <small data-error="experience"
+                           class="wg-v-error"></small>
+                </label>
+
+                <fieldset>
+                    <legend>Relevant Skills (Optional)</legend>
+
+                    <div id="wgVolunteerSkills"
+                         class="wg-v-options"></div>
+
+                    <small data-error="skills"
+                           class="wg-v-error"></small>
+                </fieldset>
+            </section>
+
+            <section class="wg-v-panel">
+                <h2>4. Safety Readiness</h2>
+
+                <label class="wg-v-choice">
+                    <input id="wgVolunteerSafety"
+                           type="checkbox">
+                    I understand the demo safety requirements
+                    and will follow supervised activity guidelines.
+                </label>
+
+                <small data-error="safetyReady"
+                       class="wg-v-error"></small>
+
+                <p class="wg-v-muted">
+                    No medical details or blood group information
+                    are collected.
+                </p>
+            </section>
+
+            <section class="wg-v-panel">
+                <h2>5. Simulated Document Verification</h2>
+
+                <p>
+                    Select the sample verification checks.
+                    Do not upload actual identity documents.
+                </p>
+
+                <div id="wgVolunteerDocuments"
+                     class="wg-v-options"></div>
+
+                <small data-error="documents"
+                       class="wg-v-error"></small>
+            </section>
+
+            <section class="wg-v-panel">
+                <h2>6. Declaration</h2>
+
+                <div id="wgVolunteerDeclarations"
+                     class="wg-v-options"></div>
+
+                <small data-error="declarations"
+                       class="wg-v-error"></small>
+            </section>
+
+            <div class="wg-v-actions">
+                <button type="submit"
+                        class="wg-v-button">
+                    Review Application
+                </button>
+
+                <button type="reset"
+                        class="wg-v-button wg-v-secondary">
+                    Reset Form
+                </button>
+            </div>
+
+        </form>
+
+        <p id="wgVolunteerMessage"
+           class="wg-v-message"
+           role="status" hidden></p>
+
+        <section id="wgVolunteerApplications"
+                 class="wg-v-panel"
+                 hidden>
+
+            <h2>My Volunteer Applications</h2>
+
+            <div id="wgVolunteerStats"
+                 class="wg-v-stats"></div>
+
+            <label>
+                Filter Applications
+                <select id="wgVolunteerFilter">
+                    <option value="all">All Applications</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Demo Approved">Demo Approved</option>
+                    <option value="Withdrawn">Withdrawn</option>
+                </select>
+            </label>
+
+            <div id="wgVolunteerHistory"
+                 class="wg-v-history"></div>
+
+        </section>
+
+    </main>
+
+    <dialog id="wgVolunteerReview"
+            class="wg-v-dialog"
+            aria-labelledby="wgVolunteerReviewTitle">
+
+        <h2 id="wgVolunteerReviewTitle">
+            Review Your Application
+        </h2>
+
+        <div id="wgVolunteerReviewBody"></div>
+
+        <p id="wgVolunteerReviewError"
+           class="wg-v-error"
+           role="status"></p>
+
+        <div class="wg-v-actions">
+
+            <button type="button"
+                    id="wgVolunteerConfirm"
+                    class="wg-v-button">
+                Confirm Demo Application
+            </button>
+
+            <button type="button"
+                    id="wgVolunteerEdit"
+                    class="wg-v-button wg-v-secondary">
+                Edit Application
+            </button>
+
+        </div>
+    </dialog>
+
+    <script type="module"
+            src="assets/js/modules/volunteer.js"></script>
+
+</body>
+</html>

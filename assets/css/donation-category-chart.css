@@ -1,0 +1,528 @@
+
+/* ==========================================
+   WildGuard - Donation Category Chart
+   Phase 2.3.7C
+========================================== */
+
+.wg-category-section {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+    margin: 0 0 30px;
+    padding: 28px;
+    background: #fbf8f2;
+    color: #29291f;
+    border: 1px solid #d6d9ce;
+    border-radius: 14px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.wg-category-section,
+.wg-category-section * {
+    box-sizing: border-box;
+}
+
+.wg-category-section[hidden],
+.wg-category-section [hidden] {
+    display: none !important;
+}
+
+/* Section Header */
+
+.wg-category-header {
+    margin-bottom: 24px;
+}
+
+.wg-category-header h2 {
+    margin: 0 0 8px;
+    color: #29291f;
+    font-size: 26px;
+    line-height: 1.4;
+}
+
+.wg-category-header p {
+    margin: 0;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Summary Cards */
+
+.wg-category-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.wg-category-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding: 20px;
+    background: #e5eddd;
+    border: 1px solid #d0dbc7;
+    border-radius: 10px;
+}
+
+.wg-category-summary-card span {
+    color: #62665b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wg-category-summary-card strong {
+    color: #526b42;
+    font-size: 27px;
+    overflow-wrap: anywhere;
+}
+
+.wg-category-summary-card:last-child strong {
+    font-size: 19px;
+    line-height: 1.4;
+}
+
+/* Conservation Coverage */
+
+.wg-category-coverage {
+    margin-bottom: 24px;
+    padding: 18px;
+    background: #eeece6;
+    border: 1px solid #dedbd2;
+    border-radius: 10px;
+}
+
+.wg-category-coverage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.wg-category-coverage-header span {
+    color: #62665b;
+}
+
+.wg-category-coverage-header strong {
+    color: #526b42;
+}
+
+.wg-category-coverage-track {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    background: #d6d9ce;
+    border-radius: 20px;
+}
+
+.wg-category-coverage-fill {
+    width: 0;
+    height: 100%;
+    background: #526b42;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* Chart and Legend Layout */
+
+.wg-category-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #dedbd2;
+    border-radius: 10px;
+}
+
+.wg-category-chart {
+    width: 100%;
+    min-width: 0;
+}
+
+.wg-category-svg {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    margin: 0 auto;
+    overflow: visible;
+}
+
+/* Donut Background */
+
+.wg-category-background-ring {
+    fill: none;
+    stroke: #e5e3dc;
+    stroke-width: 32;
+}
+
+/* Interactive Donut Segments */
+
+.wg-category-segment {
+    fill: none;
+    stroke-width: 32;
+    stroke-linecap: butt;
+    cursor: pointer;
+    pointer-events: stroke;
+    transition: stroke-width 0.2s ease,
+                opacity 0.2s ease;
+}
+
+.wg-category-segment:hover {
+    stroke-width: 38;
+}
+
+.wg-category-segment.is-selected {
+    stroke-width: 42;
+}
+
+.wg-category-segment:focus-visible {
+    outline: 2px dashed #344b2e;
+    outline-offset: 3px;
+    stroke-width: 42;
+}
+
+/* Donut Center Text */
+
+.wg-category-center-amount {
+    fill: #344b2e;
+    font-size: 25px;
+    font-weight: 700;
+    pointer-events: none;
+}
+
+.wg-category-center-percentage {
+    fill: #526b42;
+    font-size: 17px;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.wg-category-center-label {
+    fill: #62665b;
+    font-size: 10px;
+    pointer-events: none;
+}
+
+/* Interactive Legend */
+
+.wg-category-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.wg-category-legend-item {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 13px;
+    background: #fbf8f2;
+    color: #29291f;
+    border: 1px solid #dedbd2;
+    border-radius: 8px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.wg-category-legend-item:hover {
+    background: #eeece6;
+    border-color: #829574;
+}
+
+.wg-category-legend-item.is-selected {
+    background: #e5eddd;
+    border-color: #526b42;
+}
+
+.wg-category-legend-item:focus-visible {
+    outline: 3px solid #829574;
+    outline-offset: 2px;
+}
+
+.wg-category-color {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.wg-category-legend-information,
+.wg-category-legend-values {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.wg-category-legend-name {
+    color: #29291f;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.wg-category-legend-count {
+    color: #62665b;
+    font-size: 11px;
+}
+
+.wg-category-legend-values {
+    max-width: 150px;
+    text-align: right;
+}
+
+.wg-category-legend-amount {
+    color: #344b2e;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.wg-category-legend-percentage {
+    color: #62665b;
+    font-size: 12px;
+}
+
+/* Instructions */
+
+.wg-category-instructions {
+    margin: 14px 0 20px;
+    color: #62665b;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Selected Category Details */
+
+.wg-category-details {
+    padding: 22px;
+    background: #eeece6;
+    border: 1px solid #dedbd2;
+    border-radius: 10px;
+}
+
+.wg-category-details h3 {
+    margin: 0 0 10px;
+    color: #344b2e;
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.wg-category-description {
+    margin: 0 0 14px;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.wg-category-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #d6d9ce;
+    font-size: 14px;
+}
+
+.wg-category-detail-row:last-child {
+    border-bottom: none;
+}
+
+.wg-category-detail-row span {
+    flex: 1;
+    color: #62665b;
+}
+
+.wg-category-detail-row strong {
+    flex: 1;
+    min-width: 0;
+    color: #344b2e;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Zero Contribution Category */
+
+.wg-category-empty-message {
+    margin: 16px 0;
+    color: #62665b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.wg-category-donate-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 12px 22px;
+    background: #526b42;
+    color: #ffffff;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.wg-category-donate-btn:hover {
+    background: #344b2e;
+    color: #ffffff;
+}
+
+.wg-category-donate-btn:focus-visible {
+    outline: 3px solid #829574;
+    outline-offset: 3px;
+}
+
+/* Educational Disclaimer */
+
+.wg-category-disclaimer {
+    margin: 20px 0 0;
+    color: #62665b;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Tablet Responsiveness */
+
+@media (max-width: 900px) {
+    .wg-category-section {
+        padding: 22px;
+    }
+
+    .wg-category-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .wg-category-svg {
+        max-width: 300px;
+    }
+
+    .wg-category-summary-card {
+        padding: 16px;
+    }
+
+    .wg-category-summary-card strong {
+        font-size: 23px;
+    }
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 600px) {
+    .wg-category-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .wg-category-summary-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .wg-category-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .wg-category-header h2 {
+        font-size: 21px;
+    }
+
+    .wg-category-summary-card {
+        padding: 12px;
+    }
+
+    .wg-category-summary-card span {
+        font-size: 12px;
+    }
+
+    .wg-category-summary-card strong {
+        font-size: 21px;
+    }
+
+    .wg-category-layout {
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .wg-category-legend-item {
+        padding: 10px;
+        gap: 7px;
+        grid-template-columns: 10px minmax(0, 1fr) minmax(0, 0.8fr);
+    }
+
+    .wg-category-legend-name,
+    .wg-category-legend-amount {
+        font-size: 12px;
+    }
+
+    .wg-category-color {
+        width: 10px;
+        height: 10px;
+    }
+
+    .wg-category-coverage {
+        padding: 13px;
+    }
+
+    .wg-category-coverage-header {
+        font-size: 12px;
+    }
+
+    .wg-category-details {
+        padding: 15px;
+    }
+
+    .wg-category-details h3 {
+        font-size: 18px;
+    }
+
+    .wg-category-detail-row {
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    .wg-category-detail-row strong {
+        text-align: left;
+    }
+}
+
+@media (max-width: 360px) {
+    .wg-category-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wg-category-donate-btn {
+        width: 100%;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-category-segment,
+    .wg-category-coverage-fill,
+    .wg-category-legend-item {
+        transition: none;
+    }
+}

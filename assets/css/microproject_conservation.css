@@ -1,0 +1,72 @@
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: url("https://images.pexels.com/photos/4577128/pexels-photo-4577128.jpeg") center 60%/cover no-repeat;
+}
+
+h1 {
+    text-align: center;
+    color: #000000;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+h2 {
+    color: #000000;
+    margin-top: 0;
+    font-size: 22px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    opacity: 0.8;
+}
+
+.card {
+    background: rgb(226, 219, 206);
+    padding: 20px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    border-left: 5px solid #000000;
+    transition: 0.3s ease-in-out;
+}
+
+.card:hover {
+    transform: scale(1.01);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+ul {
+    line-height: 1.8;
+    padding-left: 20px;
+    margin: 10px 0;
+}
+
+p {
+    line-height: 1.8;
+}
+
+/* Back to Home button */
+
+.wg-back-home {
+    display: inline-block;
+    margin: 20px;
+    padding: 12px 22px;
+    background-color: #29291f;
+    color: #fbf8f2;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.wg-back-home:hover {
+    background-color: #52643b;
+}
+
+.wg-back-home:focus-visible {
+    outline: 3px solid #52643b;
+    outline-offset: 3px;
+}

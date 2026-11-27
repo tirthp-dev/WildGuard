@@ -1,0 +1,444 @@
+
+/* ==========================================
+   WildGuard - Monthly Donation Analysis
+   Phase 2.3.7D
+========================================== */
+
+.wg-monthly-section {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+    margin: 0 0 30px;
+    padding: 28px;
+    background: #fbf8f2;
+    color: #29291f;
+    border: 1px solid #d6d9ce;
+    border-radius: 14px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.wg-monthly-section,
+.wg-monthly-section * {
+    box-sizing: border-box;
+}
+
+.wg-monthly-section[hidden],
+.wg-monthly-section [hidden] {
+    display: none !important;
+}
+
+/* Section Header */
+
+.wg-monthly-header {
+    margin-bottom: 24px;
+}
+
+.wg-monthly-header h2 {
+    margin: 0 0 8px;
+    color: #29291f;
+    font-size: 26px;
+    line-height: 1.4;
+}
+
+.wg-monthly-header p {
+    margin: 0;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Year Selection */
+
+.wg-monthly-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 16px;
+    background: #eeece6;
+    border: 1px solid #dedbd2;
+    border-radius: 10px;
+}
+
+.wg-monthly-controls label {
+    color: #344b2e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.wg-monthly-year-select {
+    width: 150px;
+    min-height: 44px;
+    padding: 10px 14px;
+    background: #ffffff;
+    color: #344b2e;
+    border: 1px solid #c9cdc2;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.wg-monthly-year-select:focus {
+    outline: 2px solid #829574;
+    outline-offset: 2px;
+}
+
+/* Yearly Summary Cards */
+
+.wg-monthly-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.wg-monthly-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+    padding: 20px;
+    background: #e5eddd;
+    border: 1px solid #d0dbc7;
+    border-radius: 10px;
+}
+
+.wg-monthly-summary-card span {
+    color: #62665b;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.wg-monthly-summary-card strong {
+    color: #526b42;
+    font-size: 27px;
+    overflow-wrap: anywhere;
+}
+
+#wgMonthlyHighestMonth {
+    font-size: 22px;
+}
+
+/* Chart Container */
+
+.wg-monthly-chart-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #dedbd2;
+    border-radius: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #829574 #eeece6;
+}
+
+.wg-monthly-svg {
+    display: block;
+    max-width: none;
+    margin: 0 auto;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Chart Grid Lines */
+
+.wg-monthly-grid-line {
+    stroke: #d6d9ce;
+    stroke-width: 1;
+    stroke-dasharray: 5 5;
+}
+
+.wg-monthly-axis-label,
+.wg-monthly-month-label {
+    fill: #62665b;
+    font-size: 12px;
+}
+
+.wg-monthly-axis-title {
+    fill: #526b42;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Interactive Monthly Bars */
+
+.wg-monthly-bar-group {
+    cursor: pointer;
+    outline: none;
+}
+
+.wg-monthly-hit-area {
+    fill: transparent;
+    stroke: transparent;
+    stroke-width: 2;
+}
+
+.wg-monthly-bar {
+    fill: #829574;
+    transition: fill 0.2s ease;
+}
+
+.wg-monthly-zero-marker {
+    stroke: #b5b9ae;
+    stroke-width: 3;
+    stroke-linecap: round;
+}
+
+.wg-monthly-bar-group:hover .wg-monthly-bar {
+    fill: #526b42;
+}
+
+.wg-monthly-bar-group.is-selected .wg-monthly-bar {
+    fill: #344b2e;
+}
+
+.wg-monthly-bar-group.is-selected .wg-monthly-zero-marker {
+    stroke: #344b2e;
+    stroke-width: 5;
+}
+
+.wg-monthly-bar-group.is-selected .wg-monthly-month-label {
+    fill: #344b2e;
+    font-weight: 700;
+}
+
+.wg-monthly-bar-group:focus-visible .wg-monthly-hit-area {
+    stroke: #526b42;
+    stroke-dasharray: 4 4;
+}
+
+/* Chart Instructions */
+
+.wg-monthly-instructions {
+    margin: 14px 0 20px;
+    color: #62665b;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Selected Month Details */
+
+.wg-monthly-details {
+    padding: 22px;
+    background: #eeece6;
+    border: 1px solid #dedbd2;
+    border-radius: 10px;
+}
+
+.wg-monthly-details h3 {
+    margin: 0 0 16px;
+    color: #344b2e;
+    font-size: 20px;
+}
+
+.wg-monthly-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #d6d9ce;
+    font-size: 14px;
+}
+
+.wg-monthly-detail-row span {
+    flex: 1;
+    color: #62665b;
+}
+
+.wg-monthly-detail-row strong {
+    flex: 1;
+    min-width: 0;
+    color: #344b2e;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Monthly Transactions */
+
+.wg-monthly-transactions {
+    margin-top: 22px;
+}
+
+.wg-monthly-transactions h4 {
+    margin: 0 0 14px;
+    color: #344b2e;
+    font-size: 16px;
+}
+
+.wg-monthly-transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 360px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.wg-monthly-transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #dedbd2;
+    border-radius: 8px;
+}
+
+.wg-monthly-transaction-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.wg-monthly-transaction-info strong {
+    color: #344b2e;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.wg-monthly-transaction-info span {
+    color: #62665b;
+    font-size: 12px;
+}
+
+.wg-monthly-transaction-id {
+    overflow-wrap: anywhere;
+}
+
+.wg-monthly-transaction-amount {
+    max-width: 45%;
+    color: #526b42;
+    font-size: 16px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Empty Month */
+
+.wg-monthly-empty {
+    margin: 18px 0 0;
+    padding: 16px;
+    background: #fbf8f2;
+    color: #62665b;
+    border: 1px dashed #c9cdc2;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Educational Disclaimer */
+
+.wg-monthly-disclaimer {
+    margin: 20px 0 0;
+    color: #62665b;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Tablet Responsiveness */
+
+@media (max-width: 900px) {
+    .wg-monthly-section {
+        padding: 22px;
+    }
+
+    .wg-monthly-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wg-monthly-summary-card {
+        padding: 16px;
+    }
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 480px) {
+    .wg-monthly-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .wg-monthly-header h2 {
+        font-size: 21px;
+    }
+
+    .wg-monthly-controls {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .wg-monthly-year-select {
+        width: 100px;
+    }
+
+    .wg-monthly-summary {
+        gap: 10px;
+    }
+
+    .wg-monthly-summary-card {
+        padding: 12px;
+    }
+
+    .wg-monthly-summary-card span {
+        font-size: 12px;
+    }
+
+    .wg-monthly-summary-card strong {
+        font-size: 21px;
+    }
+
+    #wgMonthlyHighestMonth {
+        font-size: 18px;
+    }
+
+    .wg-monthly-details {
+        padding: 15px;
+    }
+
+    .wg-monthly-detail-row {
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    .wg-monthly-detail-row strong {
+        text-align: left;
+    }
+
+    .wg-monthly-transaction {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .wg-monthly-transaction-amount {
+        max-width: 100%;
+        text-align: left;
+    }
+}
+
+@media (max-width: 360px) {
+    .wg-monthly-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-monthly-bar {
+        transition: none;
+    }
+}

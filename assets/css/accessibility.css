@@ -1,0 +1,57 @@
+
+/* =====================================
+   WILDGUARD - ACCESSIBILITY
+   ===================================== */
+
+/* Skip link appears only on keyboard focus */
+
+.wg-skip-link {
+    position: fixed;
+    top: -100px;
+    left: 16px;
+    z-index: 200000;
+    padding: 12px 18px;
+    background: #29291f;
+    color: #f3f1c4;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    text-decoration: none;
+}
+
+.wg-skip-link:focus {
+    top: 16px;
+}
+
+/* Visible focus for keyboard navigation */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #b9c98c;
+    outline-offset: 3px;
+}
+
+/* Prevent unexpected horizontal overflow */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* Prevent fixed navbar from covering scroll targets */
+
+#sndp {
+    scroll-margin-top: 120px;
+}
+
+@media (max-width: 768px) {
+    #sndp {
+        scroll-margin-top: 95px;
+    }
+}

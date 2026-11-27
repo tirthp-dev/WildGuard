@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WildGuard | Create Account</title>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet"
+          href="assets/css/microproject_login.css">
+
+    <link rel="stylesheet"
+          href="assets/css/microproject_signup.css">
+
+    <link rel="stylesheet"
+          href="assets/css/shared-navigation.css">
+</head>
+
+<body class="signup-page">
+
+    <a href="index.html" class="wg-back-home">
+        &larr; Back to Home
+    </a>
+
+    <main class="login-container signup-container">
+
+        <h2>Create Account</h2>
+
+        <p class="auth-subtitle">
+            Join the WildGuard community
+        </p>
+
+        <p class="demo-notice">
+            Educational demo. Use fictional details
+            and a sample password.
+        </p>
+
+        <form id="signupForm" novalidate>
+
+            <div class="input-box">
+
+                <label for="fullName">Full Name</label>
+
+                <input type="text"
+                       id="fullName"
+                       placeholder="Enter your name"
+                       aria-describedby="fullNameError"
+                       maxlength="80"
+                       required>
+
+                <small class="field-error"
+                       id="fullNameError"></small>
+
+            </div>
+
+            <div class="input-box">
+
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email"
+                       aria-describedby="emailError"
+                       required>
+
+                <small class="field-error"
+                       id="emailError"></small>
+
+            </div>
+
+            <div class="input-box">
+
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Create demo password"
+                           autocomplete="off"
+                           aria-describedby="passwordError passwordStrength passwordRequirements"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-target="password"
+                            aria-label="Show password">
+                        Show
+                    </button>
+
+                </div>
+
+                <small class="field-error"
+                       id="passwordError"></small>
+
+                <div class="strength-track">
+
+                    <div id="strengthBar"
+                         class="strength-bar"></div>
+
+                </div>
+
+                <p id="passwordStrength"
+                   class="strength-text"
+                   aria-live="polite">
+                    Password strength: Not entered
+                </p>
+
+                <ul id="passwordRequirements"
+                    class="password-requirements">
+
+                    <li data-rule="length">
+                        Minimum 8 characters
+                    </li>
+
+                    <li data-rule="uppercase">
+                        One uppercase letter
+                    </li>
+
+                    <li data-rule="lowercase">
+                        One lowercase letter
+                    </li>
+
+                    <li data-rule="number">
+                        One number
+                    </li>
+
+                    <li data-rule="special">
+                        One special character
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="input-box">
+
+                <label for="confirmPassword">
+                    Confirm Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input type="password"
+                           id="confirmPassword"
+                           placeholder="Confirm demo password"
+                           autocomplete="off"
+                           aria-describedby="confirmPasswordError"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-target="confirmPassword"
+                            aria-label="Show confirm password">
+                        Show
+                    </button>
+
+                </div>
+
+                <small class="field-error"
+                       id="confirmPasswordError"></small>
+
+            </div>
+
+            <button type="submit" class="btn">
+                Create Account
+            </button>
+
+            <p id="formMessage"
+               class="form-message"
+               role="status"></p>
+
+            <div class="extra-links">
+
+                <p>
+                    Already have an account?
+                    <a href="microproject_login.html">
+                        Login
+                    </a>
+                </p>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script type="module"
+            src="assets/js/auth-forms.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,783 @@
+
+/* ==========================================
+   WildGuard - Donation History Interface
+   Phase 2.3.6B
+========================================== */
+
+
+/* Main History Section */
+
+.wg-history-section {
+    width: calc(100% - 32px);
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #fbf8f2;
+    color: #29291f;
+    border: 1px solid #d6d9ce;
+    border-radius: 14px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.wg-history-section,
+.wg-history-section * {
+    box-sizing: border-box;
+}
+
+
+/* History Header */
+
+.wg-history-section .wg-history-header h2 {
+    margin: 0 0 8px;
+    color: #29291f;
+    font-size: 27px;
+    line-height: 1.3;
+}
+
+.wg-history-header p {
+    margin: 0 0 20px;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Current Donor Information */
+
+.wg-history-owner {
+    margin: 0 0 20px;
+    padding: 13px 16px;
+    background: #e5eddd;
+    color: #344b2e;
+    border-left: 4px solid #526b42;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+
+/* Statistics Grid */
+
+.wg-history-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+
+/* Statistics Cards */
+
+.wg-history-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    background: #eeece6;
+    border: 1px solid #dedbd2;
+    border-radius: 10px;
+}
+
+.wg-history-stat-card span {
+    color: #62665b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.wg-history-stat-card strong {
+    color: #526b42;
+    font-size: 30px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+
+/* Transaction Count */
+
+.wg-history-record-count {
+    margin: 0 0 15px;
+    color: #62665b;
+    font-size: 13px;
+}
+
+
+/* Transaction List */
+
+.wg-history-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+
+/* Individual Donation Card */
+
+.wg-history-card {
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #d6d9ce;
+    border-radius: 10px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.wg-history-card:hover {
+    border-color: #829574;
+    box-shadow: 0 4px 12px rgba(52, 75, 46, 0.08);
+}
+
+
+/* Donation Card Header */
+
+.wg-history-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e3e5de;
+}
+
+
+/* Category Icon */
+
+.wg-history-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 54px;
+    height: 54px;
+    background: #e5eddd;
+    border-radius: 9px;
+    font-size: 28px;
+}
+
+
+/* Category Information */
+
+.wg-history-category {
+    flex: 1;
+    min-width: 0;
+}
+
+.wg-history-section .wg-history-category h3 {
+    margin: 0 0 6px;
+    color: #29291f;
+    font-size: 17px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.wg-history-date {
+    margin: 0;
+    color: #62665b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* Donation Amount */
+
+.wg-history-amount {
+    max-width: 45%;
+    color: #526b42;
+    font-size: 23px;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* Transaction Information */
+
+.wg-history-details {
+    display: grid;
+    gap: 12px;
+    padding-top: 15px;
+}
+
+.wg-history-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.wg-history-detail-label {
+    color: #62665b;
+    flex: 1;
+}
+
+.wg-history-detail-value {
+    flex: 1.5;
+    min-width: 0;
+    color: #29291f;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* Successful Transaction Status */
+
+.wg-history-success {
+    color: #526b42;
+}
+
+
+/* Transaction ID */
+
+.wg-history-transaction-id {
+    margin: 15px 0 0;
+    padding-top: 12px;
+    border-top: 1px solid #e3e5de;
+    color: #62665b;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* Empty History */
+
+.wg-history-empty {
+    padding: 40px 20px;
+    background: #eeece6;
+    border: 1px dashed #b9b9ae;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.wg-history-empty-icon {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 42px;
+}
+
+.wg-history-section .wg-history-empty h3 {
+    margin: 0 0 10px;
+    color: #29291f;
+    font-size: 19px;
+}
+
+.wg-history-empty p {
+    margin: 0;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* Educational Disclaimer */
+
+.wg-history-disclaimer {
+    margin: 25px 0 0;
+    padding-top: 15px;
+    border-top: 1px solid #dedbd2;
+    color: #62665b;
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* Tablet Responsiveness */
+
+@media (max-width: 768px) {
+
+    .wg-history-section {
+        padding: 22px;
+        margin: 30px auto;
+    }
+
+    .wg-history-stat-card {
+        padding: 18px;
+    }
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 480px) {
+
+    .wg-history-section {
+        width: calc(100% - 24px);
+        padding: 16px;
+    }
+
+    .wg-history-section .wg-history-header h2 {
+        font-size: 23px;
+    }
+
+    .wg-history-stats {
+        gap: 10px;
+    }
+
+    .wg-history-stat-card {
+        padding: 13px;
+    }
+
+    .wg-history-stat-card strong {
+        font-size: 22px;
+    }
+
+    .wg-history-stat-card span {
+        font-size: 11px;
+    }
+
+    .wg-history-card {
+        padding: 14px;
+    }
+
+    .wg-history-card-header {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .wg-history-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 22px;
+    }
+
+    .wg-history-section .wg-history-category h3 {
+        font-size: 14px;
+    }
+
+    .wg-history-amount {
+        max-width: 100%;
+        width: 100%;
+        font-size: 20px;
+        text-align: left;
+    }
+
+    .wg-history-detail-row {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+}
+
+
+/* Small Mobile Devices */
+
+@media (max-width: 360px) {
+
+    .wg-history-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wg-history-detail-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .wg-history-detail-value {
+        text-align: left;
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wg-history-card {
+        transition: none;
+    }
+
+}
+
+
+/* ==========================================
+   WildGuard - Donation History Filters
+   Phase 2.3.6C
+========================================== */
+
+
+/* Search and Filter Container */
+
+.wg-history-controls {
+    margin-bottom: 22px;
+    padding: 20px;
+    background: #eeece6;
+    border: 1px solid #dedbd2;
+    border-radius: 10px;
+}
+
+
+/* Controls Heading */
+
+.wg-history-section .wg-history-controls-title {
+    margin: 0 0 18px;
+    color: #29291f;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* Individual Control */
+
+.wg-history-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+
+/* Control Labels */
+
+.wg-history-control label {
+    color: #344b2e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Search Control */
+
+.wg-history-search-control {
+    margin-bottom: 18px;
+}
+
+
+/* Input and Select Fields */
+
+.wg-history-controls input,
+.wg-history-controls select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 11px 13px;
+    background: #ffffff;
+    color: #29291f;
+    border: 1px solid #c9cdc2;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.5;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+
+/* Search Placeholder */
+
+.wg-history-controls input::placeholder {
+    color: #777b70;
+}
+
+
+/* Focus Effect */
+
+.wg-history-controls input:focus,
+.wg-history-controls select:focus {
+    outline: none;
+    border-color: #526b42;
+    box-shadow: 0 0 0 3px rgba(82, 107, 66, 0.15);
+}
+
+
+/* Dropdown Cursor */
+
+.wg-history-controls select {
+    cursor: pointer;
+}
+
+
+/* Filter Grid */
+
+.wg-history-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    align-items: end;
+}
+
+
+/* Reset Button Container */
+
+.wg-history-reset-control {
+    justify-content: flex-end;
+}
+
+
+/* Reset Filters Button */
+
+.wg-history-section .wg-history-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin: 0;
+    padding: 11px 15px;
+    background: #526b42;
+    color: #ffffff;
+    border: 1px solid #526b42;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+
+/* Reset Button Hover */
+
+.wg-history-section .wg-history-reset-btn:hover {
+    background: #344b2e;
+    border-color: #344b2e;
+}
+
+
+/* Keyboard Accessibility */
+
+.wg-history-reset-btn:focus-visible {
+    outline: 3px solid #829574;
+    outline-offset: 3px;
+}
+
+
+/* No Matching Transactions */
+
+.wg-history-no-results {
+    padding: 40px 20px;
+    background: #eeece6;
+    border: 1px dashed #b9b9ae;
+    border-radius: 10px;
+    text-align: center;
+}
+
+
+/* No Results Icon */
+
+.wg-history-no-results-icon {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 38px;
+}
+
+
+/* No Results Heading */
+
+.wg-history-section .wg-history-no-results h3 {
+    margin: 0 0 10px;
+    color: #29291f;
+    font-size: 19px;
+}
+
+
+/* No Results Description */
+
+.wg-history-no-results p {
+    margin: 0 0 18px;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* No Results Reset Button */
+
+.wg-history-no-results .wg-history-reset-btn {
+    width: auto;
+    min-width: 140px;
+}
+
+
+/* Tablet Responsiveness */
+
+@media (max-width: 900px) {
+
+    .wg-history-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Mobile Responsiveness */
+
+@media (max-width: 480px) {
+
+    .wg-history-controls {
+        padding: 14px;
+    }
+
+    .wg-history-filter-grid {
+        gap: 12px;
+    }
+
+    .wg-history-controls input,
+    .wg-history-controls select {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .wg-history-control label {
+        font-size: 12px;
+    }
+
+    .wg-history-section .wg-history-controls-title {
+        font-size: 15px;
+    }
+
+}
+
+
+/* Small Mobile Devices */
+
+@media (max-width: 360px) {
+
+    .wg-history-filter-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wg-history-controls input,
+    .wg-history-controls select,
+    .wg-history-reset-btn {
+        transition: none;
+    }
+
+}
+
+
+/* ==========================================
+   WildGuard - Historical Receipt Actions
+   Phase 2.3.6D.1
+========================================== */
+
+/* Receipt Container */
+
+.wg-history-receipt-container {
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid #e3e5de;
+}
+
+/* Receipt Button Layout */
+
+.wg-history-receipt-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Common Button Styling */
+
+.wg-history-section .wg-history-receipt-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 42px;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid #526b42;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Download Receipt Button */
+
+.wg-history-section .wg-history-download-btn {
+    background: #526b42;
+    color: #ffffff;
+}
+
+.wg-history-section .wg-history-download-btn:hover {
+    background: #344b2e;
+    border-color: #344b2e;
+}
+
+/* Print Receipt Button */
+
+.wg-history-section .wg-history-print-btn {
+    background: #ffffff;
+    color: #526b42;
+}
+
+.wg-history-section .wg-history-print-btn:hover {
+    background: #e5eddd;
+}
+
+/* Keyboard Accessibility */
+
+.wg-history-receipt-btn:focus-visible {
+    outline: 3px solid #829574;
+    outline-offset: 3px;
+}
+
+/* Receipt Feedback Message */
+
+.wg-history-receipt-message {
+    margin: 10px 0 0;
+    color: #526b42;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.wg-history-receipt-message:empty {
+    margin: 0;
+}
+
+.wg-history-receipt-message.is-error {
+    color: #b42318;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 480px) {
+    .wg-history-receipt-actions {
+        gap: 8px;
+    }
+
+    .wg-history-section .wg-history-receipt-btn {
+        font-size: 12px;
+        padding: 9px;
+    }
+}
+
+/* Small Mobile Devices */
+
+@media (max-width: 360px) {
+    .wg-history-receipt-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-history-receipt-btn {
+        transition: none;
+    }
+}

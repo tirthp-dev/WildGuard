@@ -1,0 +1,252 @@
+
+/* ==========================================
+   WildGuard - Dashboard Navigation
+   Phase 2.3.7F
+========================================== */
+
+.wg-dn-section {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+    margin: 0 0 30px;
+    padding: 28px;
+    background: #ffffff;
+    color: #29291f;
+    border: 1px solid #d6d9ce;
+    border-radius: 14px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    box-shadow: 0 4px 16px rgba(52, 75, 46, 0.04);
+}
+
+.wg-dn-section,
+.wg-dn-section * {
+    box-sizing: border-box;
+}
+
+.wg-dn-section[hidden],
+.wg-dn-back-top[hidden] {
+    display: none !important;
+}
+
+/* Navigation Header */
+
+.wg-dn-section h2 {
+    margin: 0 0 8px;
+    color: #29291f;
+    font-size: 26px;
+    line-height: 1.4;
+}
+
+.wg-dn-description {
+    margin: 0 0 24px;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Navigation Groups */
+
+.wg-dn-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.wg-dn-group {
+    min-width: 0;
+}
+
+.wg-dn-group-title {
+    margin: 0 0 12px;
+    color: #62665b;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.wg-dn-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Navigation Buttons */
+
+.wg-dn-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+    padding: 12px 15px;
+    background: #eeece6;
+    color: #344b2e;
+    border: 1px solid #dedbd2;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.wg-dn-link:hover {
+    background: #e5eddd;
+    border-color: #b5c7a7;
+    transform: translateY(-2px);
+}
+
+.wg-dn-link.is-active {
+    background: #526b42;
+    color: #ffffff;
+    border-color: #526b42;
+}
+
+.wg-dn-icon {
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.wg-dn-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.wg-dn-link:focus-visible,
+.wg-dn-back-top:focus-visible {
+    outline: 2px solid #829574;
+    outline-offset: 3px;
+}
+
+/* Scroll Destinations */
+
+.wg-dn-scroll-target {
+    scroll-margin-top: 24px;
+}
+
+/* Dashboard Layout Safeguards */
+
+#dashboardContent {
+    min-width: 0;
+}
+
+#dashboardContent > section {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Back-to-Top Button */
+
+.wg-dn-back-top {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: #526b42;
+    color: #ffffff;
+    border: 1px solid #829574;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(52, 75, 46, 0.2);
+    font-family: Arial, sans-serif;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.wg-dn-back-top:hover {
+    background: #344b2e;
+    transform: translateY(-3px);
+}
+
+/* Tablet Responsiveness */
+
+@media (max-width: 900px) {
+    .wg-dn-section {
+        padding: 22px;
+    }
+
+    .wg-dn-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 480px) {
+    .wg-dn-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .wg-dn-section h2 {
+        font-size: 21px;
+    }
+
+    .wg-dn-description {
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .wg-dn-groups {
+        gap: 18px;
+    }
+
+    .wg-dn-links {
+        gap: 8px;
+    }
+
+    .wg-dn-link {
+        min-height: 52px;
+        padding: 10px;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .wg-dn-icon {
+        font-size: 17px;
+    }
+
+    .wg-dn-back-top {
+        right: 14px;
+        bottom: 14px;
+        width: 44px;
+        height: 44px;
+        font-size: 23px;
+    }
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 360px) {
+    .wg-dn-links {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-dn-link,
+    .wg-dn-back-top {
+        transition: none;
+    }
+
+    .wg-dn-link:hover,
+    .wg-dn-back-top:hover {
+        transform: none;
+    }
+}

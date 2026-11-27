@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>WildGuard | Login</title>
+
+    <meta name="description"
+          content="Access your WildGuard demo account.">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet"
+          href="assets/css/microproject_login.css">
+
+    <link rel="stylesheet"
+          href="assets/css/shared-navigation.css">
+</head>
+
+<body>
+
+    <a href="index.html" class="wg-back-home">
+        &larr; Back to Home
+    </a>
+
+    <main class="login-container">
+
+        <h2>Login</h2>
+
+        <p class="auth-subtitle">
+            Welcome back to WildGuard
+        </p>
+
+        <p class="demo-notice">
+        Educational demo only.
+        Use a registered demo email and any sample password.
+        Passwords are not stored or verified.
+       </p>
+
+        <form id="loginForm" novalidate>
+
+            <div class="input-box">
+
+                <label for="email">Email</label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email"
+                       aria-describedby="emailError"
+                       required>
+
+                <small class="field-error"
+                       id="emailError"></small>
+
+            </div>
+
+            <div class="input-box">
+
+                <label for="password">Password</label>
+
+                <div class="password-wrapper">
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Enter demo password"
+                           autocomplete="off"
+                           aria-describedby="passwordError"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-target="password"
+                            aria-label="Show password">
+                        Show
+                    </button>
+
+                </div>
+
+                <small class="field-error"
+                       id="passwordError"></small>
+
+            </div>
+
+            <button class="btn" type="submit">
+                Login
+            </button>
+
+            <p id="formMessage"
+               class="form-message"
+               role="status"></p>
+
+            <div class="extra-links">
+
+                <p>
+                    <a href="#" id="forgotPassword">
+                        Forgot Password?
+                    </a>
+                </p>
+
+                <p>
+                    <a href="microproject_signup.html">
+                        Create an Account
+                    </a>
+                </p>
+
+                <p>
+                    <a href="microproject_register.html">
+                        Volunteer / Work Registration
+                    </a>
+                </p>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script type="module"
+            src="assets/js/auth-forms.js"></script>
+
+</body>
+</html>

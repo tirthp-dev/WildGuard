@@ -1,0 +1,89 @@
+
+.signup-page {
+    background-image:
+        url("https://images.pexels.com/photos/10144602/pexels-photo-10144602.jpeg");
+}
+
+.signup-container {
+    width: 470px;
+}
+
+.strength-track {
+    width: 100%;
+    height: 7px;
+    background: #ccc;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    width: 0;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+.strength-bar.weak {
+    background: #c62828;
+}
+
+.strength-bar.medium {
+    background: #d98b00;
+}
+
+.strength-bar.strong {
+    background: #2e7d32;
+}
+
+.strength-text {
+    font-size: 12px;
+    font-weight: bold;
+    margin: 7px 0;
+    color: #444;
+}
+
+.strength-text.weak {
+    color: #a51d1d;
+}
+
+.strength-text.medium {
+    color: #805000;
+}
+
+.strength-text.strong {
+    color: #1b5e20;
+}
+
+.password-requirements {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+    font-size: 12px;
+}
+
+.password-requirements li {
+    color: #555;
+    margin: 6px 0;
+}
+
+.password-requirements li::before {
+    content: "\25CB";
+    margin-right: 8px;
+}
+
+.password-requirements li.passed {
+    color: #1b5e20;
+}
+
+.password-requirements li.passed::before {
+    content: "\2713";
+    font-weight: bold;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .strength-bar {
+        transition: none;
+    }
+}

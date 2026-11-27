@@ -1,0 +1,437 @@
+
+/* ==========================================
+   WildGuard - Advanced Event Enhancements
+========================================== */
+
+.wg-event-navigation,
+.wg-event-overview,
+.wg-event-card,
+.wg-event-dialog {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.wg-event-navigation *,
+.wg-event-overview *,
+.wg-event-card *,
+.wg-event-dialog * {
+    box-sizing: border-box;
+}
+
+/* Navigation */
+
+.wg-event-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.wg-event-navigation a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 16px;
+    background: #29291f;
+    color: #f3f1c4;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.wg-event-navigation a:hover {
+    background: #435237;
+}
+
+.wg-event-navigation a[hidden] {
+    display: none !important;
+}
+
+/* Overview */
+
+.wg-event-overview {
+    padding: 25px;
+    margin-bottom: 30px;
+    background: #fbf8f2;
+    border: 1px solid #d6d9ce;
+    border-radius: 12px;
+}
+
+.wg-event-overview h2 {
+    margin: 0 0 8px;
+    color: #29291f;
+    font-size: 26px;
+}
+
+.wg-event-overview > p {
+    color: #62665b;
+    font-size: 14px;
+}
+
+.wg-event-notice {
+    padding: 14px;
+    margin: 18px 0;
+    background: #e5eddd;
+    color: #344b2e;
+    border-left: 4px solid #526b42;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Search and Filters */
+
+.wg-event-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.wg-event-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.wg-event-search-field {
+    grid-column: 1 / -1;
+}
+
+.wg-event-field label {
+    color: #344b2e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.wg-event-field input,
+.wg-event-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: #ffffff;
+    color: #29291f;
+    border: 1px solid #d6d9ce;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 14px;
+}
+
+#wgEventReset {
+    min-height: 44px;
+    justify-self: start;
+}
+
+#wgEventCount {
+    margin: 18px 0 0;
+    color: #526b42;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Responsive Event Grid */
+
+#wgEventList {
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.wg-event-card {
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+}
+
+.wg-event-card .content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.wg-event-card .item-img {
+    display: block;
+    flex-shrink: 0;
+}
+
+.wg-event-card .title {
+    overflow-wrap: anywhere;
+}
+
+.wg-event-card .info p {
+    margin: 5px 0;
+}
+
+.wg-event-card .text {
+    flex: 1;
+}
+
+/* Event Status */
+
+.wg-event-tags {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.wg-event-tags .tag {
+    margin: 0;
+}
+
+.wg-event-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.wg-event-status.upcoming {
+    background: #e5eddd;
+    color: #344b2e;
+}
+
+.wg-event-status.ongoing {
+    background: #fff0c7;
+    color: #805a12;
+}
+
+.wg-event-status.completed {
+    background: #e8e8e8;
+    color: #555555;
+}
+
+/* Countdown */
+
+.wg-event-countdown {
+    padding: 12px;
+    margin: 15px 0;
+    background: #eeece6;
+    color: #344b2e;
+    border: 1px solid #dedbd2;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* Event Buttons */
+
+.wg-event-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: auto;
+}
+
+.wg-event-actions .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.wg-event-details-btn {
+    background: #eeece6;
+    color: #344b2e;
+    border: 1px solid #d6d9ce;
+}
+
+.wg-event-details-btn:hover {
+    background: #e5eddd;
+}
+
+.wg-event-register-btn {
+    background: #526b42;
+    color: #ffffff;
+}
+
+.wg-event-register-btn:disabled {
+    background: #d8d8d8;
+    color: #62665b;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Empty State */
+
+.wg-event-empty {
+    grid-column: 1 / -1;
+    padding: 45px 20px;
+    background: #ffffff;
+    border: 1px solid #d6d9ce;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.wg-event-empty h2 {
+    color: #344b2e;
+}
+
+/* Event Details Dialog */
+
+.wg-event-dialog {
+    width: min(600px, calc(100% - 30px));
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 24px;
+    background: #fbf8f2;
+    color: #29291f;
+    border: 1px solid #d6d9ce;
+    border-radius: 14px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.wg-event-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.wg-event-dialog-image {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.wg-event-dialog h2 {
+    margin: 16px 0 10px;
+    color: #344b2e;
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+.wg-event-dialog h3 {
+    margin-top: 22px;
+    color: #344b2e;
+    font-size: 17px;
+}
+
+.wg-event-dialog p,
+.wg-event-requirements {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.wg-event-requirements {
+    padding-left: 22px;
+}
+
+.wg-event-requirements li {
+    margin-bottom: 7px;
+}
+
+.wg-event-close-btn {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 18px;
+}
+
+/* Keyboard Accessibility */
+
+.wg-event-navigation a:focus-visible,
+.wg-event-field input:focus-visible,
+.wg-event-field select:focus-visible,
+.wg-event-overview button:focus-visible,
+.wg-event-card button:focus-visible,
+.wg-event-dialog button:focus-visible,
+.wg-event-dialog a:focus-visible {
+    outline: 2px solid #829574;
+    outline-offset: 3px;
+}
+
+/* Tablet */
+
+@media (max-width: 768px) {
+    .wg-event-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wg-event-overview {
+        padding: 20px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .banner {
+        padding: 28px 15px;
+        margin-bottom: 25px;
+    }
+
+    .banner h1 {
+        font-size: 1.8em;
+    }
+
+    .wg-event-overview {
+        padding: 15px;
+    }
+
+    .wg-event-overview h2 {
+        font-size: 21px;
+    }
+
+    .wg-event-filters {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    #wgEventReset {
+        width: 100%;
+    }
+
+    .wg-event-navigation a {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .wg-event-dialog {
+        padding: 16px;
+    }
+
+    .wg-event-dialog-image {
+        height: 160px;
+    }
+
+    .wg-event-dialog h2 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 360px) {
+    .wg-event-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-event-card,
+    .wg-event-card .btn {
+        transition: none;
+    }
+
+    .wg-event-card:hover,
+    .wg-event-card .btn:hover {
+        transform: none;
+    }
+}
+
+.wg-event-dialog .wg-er-controls h3 {
+    margin-top: 0;
+}
+
+.wg-event-register-btn:disabled:hover {
+    background: #d8d8d8;
+    color: #62665b;
+    transform: none;
+}

@@ -1,0 +1,476 @@
+
+/* ==========================================
+   WildGuard - Conservation Milestones
+   Phase 2.3.7E
+========================================== */
+
+.wg-ms-section {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+    margin: 0 0 30px;
+    padding: 28px;
+    background: #fbf8f2;
+    color: #29291f;
+    border: 1px solid #d6d9ce;
+    border-radius: 14px;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.wg-ms-section,
+.wg-ms-section * {
+    box-sizing: border-box;
+}
+
+.wg-ms-section[hidden] {
+    display: none !important;
+}
+
+/* Section Header */
+
+.wg-ms-header {
+    margin-bottom: 24px;
+}
+
+.wg-ms-header h2 {
+    margin: 0 0 8px;
+    color: #29291f;
+    font-size: 26px;
+    line-height: 1.4;
+}
+
+.wg-ms-header p {
+    margin: 0;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Summary Cards */
+
+.wg-ms-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.wg-ms-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 20px;
+    background: #e5eddd;
+    border: 1px solid #d0dbc7;
+    border-radius: 10px;
+}
+
+.wg-ms-summary-card span {
+    color: #62665b;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.wg-ms-summary-card strong {
+    color: #526b42;
+    font-size: 28px;
+    overflow-wrap: anywhere;
+}
+
+/* Progress Bars */
+
+.wg-ms-progress {
+    width: 100%;
+    height: 8px;
+    overflow: hidden;
+    background: #d6d9ce;
+    border-radius: 20px;
+}
+
+.wg-ms-progress-fill {
+    height: 100%;
+    background: #526b42;
+    border-radius: inherit;
+    transition: width 0.35s ease;
+}
+
+.wg-ms-progress-large {
+    height: 12px;
+}
+
+.wg-ms-overall-progress {
+    margin-bottom: 24px;
+}
+
+/* Next Milestone */
+
+.wg-ms-next {
+    margin-bottom: 24px;
+    padding: 22px;
+    background: #eeece6;
+    border: 1px solid #dedbd2;
+    border-left: 4px solid #526b42;
+    border-radius: 10px;
+}
+
+.wg-ms-next-label {
+    display: block;
+    margin-bottom: 10px;
+    color: #62665b;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.wg-ms-next h3 {
+    margin: 0 0 10px;
+    color: #344b2e;
+    font-size: 21px;
+}
+
+.wg-ms-next p {
+    margin: 0 0 16px;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.wg-ms-next-percentage {
+    display: block;
+    margin-top: 9px;
+    color: #526b42;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+}
+
+/* Achievement Filters */
+
+.wg-ms-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.wg-ms-filter-btn {
+    min-height: 42px;
+    padding: 10px 18px;
+    background: #ffffff;
+    color: #526b42;
+    border: 1px solid #c9cdc2;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.wg-ms-filter-btn:hover {
+    background: #e5eddd;
+}
+
+.wg-ms-filter-btn.is-active {
+    background: #526b42;
+    color: #ffffff;
+    border-color: #526b42;
+}
+
+.wg-ms-filter-btn:focus-visible {
+    outline: 2px solid #829574;
+    outline-offset: 3px;
+}
+
+.wg-ms-result-count {
+    margin: 0 0 18px;
+    color: #62665b;
+    font-size: 13px;
+}
+
+/* Achievement Grid */
+
+.wg-ms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* Achievement Cards */
+
+.wg-ms-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px;
+    background: #eeece6;
+    border: 1px solid #dedbd2;
+    border-radius: 11px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.wg-ms-card.is-unlocked {
+    background: #e5eddd;
+    border-color: #b5c7a7;
+}
+
+.wg-ms-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 14px rgba(52, 75, 46, 0.09);
+}
+
+.wg-ms-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.wg-ms-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    background: #ffffff;
+    border: 1px solid #d6d9ce;
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.wg-ms-card.is-locked .wg-ms-icon {
+    filter: grayscale(1);
+    opacity: 0.65;
+}
+
+.wg-ms-card.is-unlocked .wg-ms-icon {
+    border-color: #b5c7a7;
+}
+
+.wg-ms-status {
+    padding: 5px 8px;
+    background: #e1dfd8;
+    color: #62665b;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.wg-ms-card.is-unlocked .wg-ms-status {
+    background: #526b42;
+    color: #ffffff;
+}
+
+.wg-ms-name {
+    margin: 0;
+    color: #344b2e;
+    font-size: 17px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.wg-ms-description {
+    flex: 1;
+    margin: 0;
+    color: #62665b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Individual Progress Information */
+
+.wg-ms-progress-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    color: #62665b;
+    font-size: 12px;
+}
+
+.wg-ms-progress-details span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.wg-ms-progress-details strong {
+    flex-shrink: 0;
+    color: #526b42;
+}
+
+.wg-ms-card-message {
+    margin: 0;
+    padding-top: 10px;
+    border-top: 1px solid #d6d9ce;
+    color: #62665b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.wg-ms-card.is-unlocked .wg-ms-card-message {
+    color: #344b2e;
+    font-weight: 600;
+}
+
+/* Empty Filter State */
+
+.wg-ms-empty {
+    grid-column: 1 / -1;
+    padding: 36px 20px;
+    background: #eeece6;
+    border: 1px dashed #c9cdc2;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.wg-ms-empty-icon {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 40px;
+}
+
+.wg-ms-empty p {
+    margin: 0;
+    color: #62665b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Disclaimer */
+
+.wg-ms-disclaimer {
+    margin: 22px 0 0;
+    color: #62665b;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Tablet Responsiveness */
+
+@media (max-width: 900px) {
+    .wg-ms-section {
+        padding: 22px;
+    }
+
+    .wg-ms-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wg-ms-summary-card {
+        padding: 16px;
+    }
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 480px) {
+    .wg-ms-section {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+    .wg-ms-header h2 {
+        font-size: 21px;
+    }
+
+    .wg-ms-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .wg-ms-summary-card {
+        padding: 12px;
+    }
+
+    .wg-ms-summary-card:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .wg-ms-summary-card strong {
+        font-size: 22px;
+    }
+
+    .wg-ms-summary-card span {
+        font-size: 12px;
+    }
+
+    .wg-ms-next {
+        padding: 16px;
+    }
+
+    .wg-ms-next h3 {
+        font-size: 18px;
+    }
+
+    .wg-ms-filters {
+        gap: 7px;
+    }
+
+    .wg-ms-filter-btn {
+        flex: 1 1 auto;
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .wg-ms-grid {
+        gap: 10px;
+    }
+
+    .wg-ms-card {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .wg-ms-card-header {
+        flex-wrap: wrap;
+    }
+
+    .wg-ms-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
+    }
+
+    .wg-ms-name {
+        font-size: 15px;
+    }
+
+    .wg-ms-description {
+        font-size: 12px;
+    }
+
+    .wg-ms-progress-details {
+        flex-wrap: wrap;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 360px) {
+    .wg-ms-grid,
+    .wg-ms-summary {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .wg-ms-card,
+    .wg-ms-filter-btn,
+    .wg-ms-progress-fill {
+        transition: none;
+    }
+
+    .wg-ms-card:hover {
+        transform: none;
+    }
+}

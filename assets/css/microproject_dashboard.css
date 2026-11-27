@@ -1,0 +1,382 @@
+
+/* =====================================
+   WildGuard - Member Dashboard
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: #fbf8f2;
+    color: #29291f;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Navigation */
+
+.dashboard-navbar {
+    background: #29291f;
+    padding: 20px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand {
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.dashboard-navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.dashboard-navbar nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+#logoutBtn {
+    background: #4c5941;
+    color: white;
+    border: 1px solid #78836f;
+    border-radius: 5px;
+    padding: 10px 18px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#logoutBtn:hover {
+    background: #657658;
+}
+
+
+/* Main Dashboard */
+
+.dashboard-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 25px;
+    flex: 1;
+}
+
+.section-label {
+    color: #526b42;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome-section {
+    margin-bottom: 30px;
+}
+
+.welcome-section h1 {
+    font-size: 38px;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.welcome-section > p:last-child {
+    color: #666;
+    line-height: 1.6;
+}
+
+
+/* Profile Card */
+
+.profile-card {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e4e0d7;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #e4e0d7;
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+
+    background: #e1e9d9;
+    color: #344b2e;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 50%;
+}
+
+.profile-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.profile-info h2 {
+    margin: 0 0 8px;
+}
+
+.profile-info p {
+    margin: 0 0 12px;
+    color: #666;
+}
+
+.member-badge {
+    display: inline-block;
+    background: #e8f0e3;
+    color: #344b2e;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.profile-details {
+    margin-top: 15px;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0ede7;
+    font-size: 14px;
+}
+
+.detail-row:last-child {
+    border-bottom: none;
+}
+
+.detail-row span {
+    color: #666;
+}
+
+.detail-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.active-status {
+    color: #2e7d32;
+}
+
+
+/* Quick Access Cards */
+
+.quick-access {
+    margin-top: 35px;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.quick-card {
+    display: block;
+    background: white;
+    border: 1px solid #e4e0d7;
+    border-radius: 12px;
+    padding: 22px;
+    color: #29291f;
+    text-decoration: none;
+
+    transition:
+        transform 0.25s,
+        box-shadow 0.25s;
+}
+
+.quick-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.quick-icon {
+    font-size: 32px;
+}
+
+.quick-card h3 {
+    font-size: 17px;
+    margin: 15px 0 8px;
+}
+
+.quick-card p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.explore-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #526b42;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+
+/* Demo Notice */
+
+.demo-notice {
+    margin-top: 30px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #eeeade;
+    color: #625c4e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.dashboard-message {
+    color: #a51d1d;
+    font-size: 14px;
+}
+
+
+/* Footer */
+
+footer {
+    background: #29291f;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* Accessibility */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #91a681;
+    outline-offset: 4px;
+}
+
+
+/* Tablet View */
+
+@media (max-width: 900px) {
+
+    .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* Mobile View */
+
+@media (max-width: 600px) {
+
+    .dashboard-navbar {
+        padding: 15px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .dashboard-navbar nav {
+        gap: 12px;
+    }
+
+    .dashboard-container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .welcome-section h1 {
+        font-size: 28px;
+    }
+
+    .profile-card {
+        padding: 20px;
+    }
+
+    .profile-header {
+        gap: 12px;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 22px;
+    }
+
+    .profile-info h2 {
+        font-size: 19px;
+    }
+
+    .profile-info p {
+        font-size: 13px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .detail-row strong {
+        text-align: left;
+    }
+
+    .quick-grid {
+        gap: 12px;
+    }
+
+    .quick-card {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .quick-card {
+        transition: none;
+    }
+
+    .quick-card:hover {
+        transform: none;
+    }
+}

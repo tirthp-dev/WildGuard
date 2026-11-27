@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WildGuard | Wildlife Protection Quiz</title>
+
+    <meta name="description"
+          content="Test your knowledge of wildlife protection and conservation.">
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <link rel="stylesheet" href="assets/css/microproject_quiz.css">
+    <link rel="stylesheet" href="assets/css/shared-navigation.css">
+    <link rel="stylesheet" href="assets/css/quiz-results.css">
+    <link rel="stylesheet" href="assets/css/quiz-history.css">
+</head>
+
+<body>
+
+    <a href="index.html" class="wg-back-home">
+        &larr; Back to Home
+    </a>
+
+    <div class="quiz-box">
+
+        <h1>Wildlife Protection Challenge</h1>
+
+        <p class="intro">
+            Test your knowledge on conservation,
+            endangered species and environmental laws.
+        </p>
+
+        <!-- Difficulty Selection -->
+
+        <section id="quizSetup" class="quiz-setup">
+
+            <h2>Select Difficulty</h2>
+
+            <p id="quizOwnerDisplay"
+            aria-live="polite"
+            style="font-weight: bold; text-align: center;">
+
+                Playing as: Guest
+
+            </p>
+
+            <label for="difficulty">Difficulty Level</label>
+
+            <select id="difficulty">
+
+            <option value="easy">
+                Easy - 15 sec/question
+            </option>
+
+            <option value="medium">
+                Medium - 25 sec/question
+            </option>
+
+            <option value="hard">
+                Hard - 40 sec/question
+            </option>
+
+            <option value="mixed" selected>
+                Mixed - 15 to 40 sec/question
+            </option>
+
+        </select>
+
+            <p>50 questions available | 10 per attempt</p>
+
+            <button type="button" id="startQuiz" class="btn">
+                Start Quiz
+            </button>
+
+            <section id="quizHistory"
+            aria-label="Quiz performance history">
+            </section>
+
+        </section>
+
+        <!-- Main Quiz -->
+
+        <form id="wildlifeQuiz" hidden>
+
+            <p id="activeQuizOwnerDisplay"
+            style="font-weight: bold; text-align: center;">
+
+                Playing as: Guest
+
+            </p>
+
+            <div class="quiz-dashboard">
+
+                <div class="quiz-stat">
+                    <span>Question</span>
+                    <strong id="questionCounter">1 / 10</strong>
+                </div>
+
+                <div class="quiz-stat">
+                    <span>Time Remaining</span>
+                    <strong id="quizTimer" role="timer">05:00</strong>
+                </div>
+
+                <div class="quiz-stat">
+                    <span>Difficulty</span>
+                    <strong id="difficultyDisplay">Easy</strong>
+                </div>
+
+            </div>
+
+            <!-- Progress Bar -->
+
+            <div class="progress-details">
+                <span id="answeredCounter">Answered: 0 / 10</span>
+                <span id="progressPercentage">0%</span>
+            </div>
+
+            <progress id="quizProgress" max="10" value="0"
+                      aria-label="Questions answered">
+            </progress>
+
+            <!-- Question Navigator -->
+
+            <div id="questionNavigator"
+                 class="question-navigator">
+            </div>
+
+            <div class="navigator-legend">
+                <span>Green: Answered</span>
+                <span>Grey: Unanswered</span>
+            </div>
+
+            <!-- Current Question -->
+
+            <div id="questionsContainer"></div>
+
+            <!-- Navigation Buttons -->
+
+            <div class="quiz-controls">
+
+                <button type="button"
+                        id="previousQuestion"
+                        class="btn">
+                    &larr; Previous
+                </button>
+
+                <button type="button"
+                        id="nextQuestion"
+                        class="btn">
+                    Next &rarr;
+                </button>
+
+            </div>
+
+            <button type="submit"
+                    id="submitQuiz"
+                    class="btn">
+                Submit Quiz
+            </button>
+
+        </form>
+
+        <!-- Result -->
+
+        <div id="result" aria-live="polite"></div>
+
+        <button type="button"
+                id="newQuiz"
+                class="btn"
+                hidden>
+            New Quiz
+        </button>
+
+    </div>
+
+    <script type="module"
+            src="assets/js/microproject_quiz.js">
+    </script>
+
+</body>
+</html>
